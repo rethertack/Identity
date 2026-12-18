@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD Eyasin — Digital Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
 
+  <!-- Luxury Preloader / Entry Gate -->
+  <div id="entry-gate" class="entry-gate">
+    <div class="gate-content">
+      <div class="gate-badge">OFFICIAL DIGITAL IDENTITY</div>
+      <h1 class="gate-title">MD EYASIN</h1>
+      <p class="gate-sub">Interactive Portfolio &amp; Architecture</p>
+      <button id="enter-btn" class="luxury-btn">
+        <span>ENTER EXPERIENCE</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Custom Cursor & Ambient Glow -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Floating Audio Controller -->
+  <div class="audio-dock glass-panel" id="audio-dock">
+    <div class="visualizer" id="visualizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <button id="audio-mode-btn" class="dock-btn" title="Switch Voice / BGM">Voice</button>
+    <button id="audio-toggle-btn" class="dock-btn primary-icon" title="Play / Pause">⏸</button>
+  </div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero reveal">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="hero-status">Loading status...</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h2 class="local-name" id="hero-local">ইয়াসিন</h2>
+          <h1 class="hero-name" id="hero-name">MD Eyasin</h1>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">LOCATION</span>
+              <span class="meta-val" id="hero-location">Bangladesh</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">LIVE AGE</span>
+              <span class="meta-val" id="live-age">17.00000000</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="save-vcard-btn" class="luxury-btn">
+              <span>Save My Contact (vCard)</span>
+            </button>
+            <div id="social-links" class="social-row"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual tilt-card">
+          <div class="avatar-frame glass-panel">
+            <img id="hero-avatar" src="media/images/profile.webp" alt="MD Eyasin" onerror="this.src='https://ui-avatars.com/api/?name=MD+Eyasin&background=111&color=d4af37&size=512'" />
+            <div class="frame-shine"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">CAPABILITIES &amp; ARCHITECTURE</span>
+        <h2 class="section-title">Core Domains</h2>
+      </div>
+      <div id="bento-grid" class="bento-grid"></div>
+    </section>
+
+    <!-- Media & Project Showcase Slider -->
+    <section class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">GALLERY &amp; DEPLOYMENTS</span>
+        <h2 class="section-title">Selected Works</h2>
+      </div>
+      <div class="swiper showcase-swiper">
+        <div class="swiper-wrapper" id="showcase-wrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> MD Eyasin. Permanently Hosted on GitHub Edge.</p>
+  </footer>
+
+  <!-- Hidden Audio Elements -->
+  <audio id="voice-player" preload="none"></audio>
+  <audio id="bgm-player" loop preload="none"></audio>
+
+  <!-- Libraries & App Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="src/animations.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
