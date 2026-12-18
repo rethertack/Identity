@@ -6,7 +6,7 @@
     "bio": "Building scalable AI platforms, custom Linux environments, and embedded IoT hardware systems from Bangladesh.",
     "location": "Gazipur, Dhaka, Bangladesh",
     "birthDate": "2009-06-13",
-    "avatar": "media/images/profile.webp",
+    "avatar": "media/images/profile.svg",
     "status": "Available for Innovation & Collaboration"
   },
   "audio": {
@@ -57,21 +57,18 @@
       "title": "Rethertack AI Platform",
       "category": "Full-Stack AI & SaaS",
       "description": "Multi-model AI chat architecture built for speed, clean aesthetics, and zero-cost scalability.",
-      "image": "media/images/work-1.webp",
-      "video": "media/videos/project-demo-1.mp4",
+      "image": "media/images/work-1.svg",
       "link": "https://github.com/mff55951-oss"
     },
     {
       "title": "ESP32 Offline Web-OS & Smart Home",
       "category": "Embedded Systems & IoT",
       "description": "Local Wi-Fi chatroom, web control panel, and hybrid cloud automation running on ESP32.",
-      "image": "media/images/work-2.webp",
-      "video": "media/videos/project-demo-2.mp4",
+      "image": "media/images/work-2.svg",
       "link": "https://github.com/mff55951-oss"
     }
   ],
   "socials": [
-    { "name": "GitHub", "url": "https://github.com/mff55951-oss" },
-    { "name": "YouTube", "url": "https://youtube.com" }
+    { "name": "GitHub", "url": "https://github.com/mff55951-oss" }
   ]
 }

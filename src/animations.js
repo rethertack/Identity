@@ -1,5 +1,7 @@
-// Register GSAP ScrollTrigger
-gsap.registerPlugin(ScrollTrigger);
+// Register GSAP ScrollTrigger when the CDN library is available.
+if (typeof window.gsap === 'object' && typeof window.ScrollTrigger === 'object') {
+  window.gsap.registerPlugin(window.ScrollTrigger);
+}
 
 // Ambient Cursor Glow Follow
 const cursorGlow = document.getElementById('cursor-glow');
@@ -33,8 +35,14 @@ function attachTiltEffect(elements) {
 
 // Scroll Reveal Animations
 function initScrollAnimations() {
-  gsap.utils.toArray('.reveal').forEach((section) => {
-    gsap.fromTo(
+  if (typeof window.gsap !== 'object') {
+    document.querySelectorAll('.reveal').forEach((section) => section.classList.add('revealed'));
+    attachTiltEffect(document.querySelectorAll('.tilt-card'));
+    return;
+  }
+
+  window.gsap.utils.toArray('.reveal').forEach((section) => {
+    window.gsap.fromTo(
       section,
       { opacity: 0, y: 40 },
       {

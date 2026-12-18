@@ -1,0 +1,234 @@
+document.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  let profileData = null;
+  try {
+    const response = await fetch('./profile.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`profile.json returned ${response.status}`);
+    profileData = await response.json();
+    populateSite(profileData);
+  } catch (error) {
+    console.error('Unable to load profile.json:', error);
+    document.getElementById('hero-status').textContent = 'Profile temporarily unavailable';
+  }
+
+  const entryGate = document.getElementById('entry-gate');
+  const enterBtn = document.getElementById('enter-btn');
+  const voicePlayer = document.getElementById('voice-player');
+  const bgmPlayer = document.getElementById('bgm-player');
+  const modeBtn = document.getElementById('audio-mode-btn');
+  const toggleBtn = document.getElementById('audio-toggle-btn');
+  const visualizer = document.getElementById('visualizer');
+  let currentMode = 'voice';
+  let isPlaying = false;
+  let hasEntered = false;
+
+  if (profileData?.audio) {
+    voicePlayer.src = profileData.audio.voiceIntro || '';
+    bgmPlayer.src = profileData.audio.ambientBgm || '';
+  }
+
+  const getActiveAudio = () => currentMode === 'voice' ? voicePlayer : bgmPlayer;
+
+  function updateAudioUI() {
+    modeBtn.textContent = currentMode === 'voice' ? 'Voice Intro' : 'Ambient BGM';
+    toggleBtn.textContent = isPlaying ? '⏸' : '▶';
+    toggleBtn.setAttribute('aria-label', isPlaying ? 'Pause audio' : 'Play audio');
+    visualizer.classList.toggle('playing', isPlaying);
+  }
+
+  async function playCurrent() {
+    voicePlayer.pause();
+    bgmPlayer.pause();
+    const active = getActiveAudio();
+    if (!active.src) {
+      isPlaying = false;
+      updateAudioUI();
+      return;
+    }
+    try {
+      await active.play();
+      isPlaying = true;
+    } catch (error) {
+      isPlaying = false;
+    }
+    updateAudioUI();
+  }
+
+  voicePlayer.addEventListener('ended', () => {
+    currentMode = 'bgm';
+    playCurrent();
+  });
+
+  voicePlayer.addEventListener('error', () => {
+    if (currentMode === 'voice') {
+      currentMode = 'bgm';
+      updateAudioUI();
+      playCurrent();
+    }
+  });
+
+  bgmPlayer.addEventListener('error', () => {
+    if (currentMode === 'bgm') {
+      isPlaying = false;
+      updateAudioUI();
+    }
+  });
+
+  enterBtn.addEventListener('click', () => {
+    if (hasEntered) return;
+    hasEntered = true;
+    entryGate.classList.add('hidden');
+    document.body.classList.add('experience-active');
+    playCurrent();
+    if (typeof initScrollAnimations === 'function') initScrollAnimations();
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    const active = getActiveAudio();
+    if (!active.src) return;
+    if (isPlaying) {
+      active.pause();
+      isPlaying = false;
+      updateAudioUI();
+    } else {
+      playCurrent();
+    }
+  });
+
+  modeBtn.addEventListener('click', () => {
+    const nextMode = currentMode === 'voice' ? 'bgm' : 'voice';
+    currentMode = nextMode;
+    if (isPlaying) playCurrent();
+    else updateAudioUI();
+  });
+
+  document.getElementById('save-vcard-btn').addEventListener('click', () => {
+    if (!profileData?.vcard) return;
+    const v = profileData.vcard;
+    const escapeVCard = (value = '') => String(value).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    const vcardContent = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `N:${escapeVCard(v.lastName)};${escapeVCard(v.firstName)};;;`,
+      `FN:${escapeVCard(`${v.firstName} ${v.lastName}`)}`,
+      `ORG:${escapeVCard(v.organization)}`,
+      `TITLE:${escapeVCard(v.title)}`,
+      `EMAIL;TYPE=INTERNET:${escapeVCard(v.email)}`,
+      `URL:${escapeVCard(v.website)}`,
+      `NOTE:${escapeVCard(v.note)}`,
+      'END:VCARD'
+    ].join('\r\n');
+
+    const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${String(v.firstName).replace(/\s+/g, '_')}_${String(v.lastName).replace(/\s+/g, '_')}.vcf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 100);
+  });
+});
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[character]);
+}
+
+function populateSite(data) {
+  const { identity = {}, bentoSkills = [], showcase = [], socials = [] } = data;
+
+  document.title = `${identity.name || 'MD Eyasin'} — Digital Identity`;
+  document.getElementById('hero-status').textContent = identity.status || 'Available for collaboration';
+  document.getElementById('hero-local').textContent = identity.localName || '';
+  document.getElementById('hero-name').textContent = identity.name || '';
+  document.getElementById('hero-tagline').textContent = identity.tagline || '';
+  document.getElementById('hero-bio').textContent = identity.bio || '';
+  document.getElementById('hero-location').textContent = identity.location || '';
+
+  const avatar = document.getElementById('hero-avatar');
+  if (identity.avatar) {
+    avatar.src = identity.avatar;
+    avatar.onerror = () => { avatar.src = 'media/images/profile.svg'; };
+  }
+
+  const birthTime = new Date(identity.birthDate).getTime();
+  const ageElement = document.getElementById('live-age');
+  if (Number.isFinite(birthTime)) {
+    const updateAge = () => {
+      const ageYears = (Date.now() - birthTime) / (1000 * 60 * 60 * 24 * 365.2425);
+      ageElement.textContent = ageYears >= 0 ? `${ageYears.toFixed(8)} yrs` : 'Unavailable';
+    };
+    updateAge();
+    setInterval(updateAge, 80);
+  }
+
+  document.getElementById('social-links').innerHTML = socials
+    .filter((social) => {
+      try { return ['http:', 'https:'].includes(new URL(social.url).protocol); }
+      catch { return false; }
+    })
+    .map((social) => `<a href="${escapeHtml(social.url)}" target="_blank" rel="noopener noreferrer" class="social-link">${escapeHtml(social.name)}</a>`)
+    .join('');
+
+  document.getElementById('bento-grid').innerHTML = bentoSkills.map((item) => `
+    <article class="bento-card glass-panel tilt-card ${escapeHtml(item.size || '')}">
+      <span class="bento-tag">${escapeHtml(item.tag)}</span>
+      <h3>${escapeHtml(item.title)}</h3>
+      <div class="bento-sub">${escapeHtml(item.subtitle)}</div>
+      <p>${escapeHtml(item.description)}</p>
+    </article>
+  `).join('');
+
+  document.getElementById('showcase-wrapper').innerHTML = showcase.map((work) => `
+    <article class="swiper-slide work-slide glass-panel">
+      <div class="media-box">
+        <img src="${escapeHtml(work.image)}" alt="${escapeHtml(work.title)}" width="800" height="450" loading="lazy" />
+        ${work.video ? `<video src="${escapeHtml(work.video)}" muted loop playsinline preload="metadata" aria-label="${escapeHtml(work.title)} preview"></video>` : ''}
+      </div>
+      <div class="work-info">
+        <span class="work-cat">${escapeHtml(work.category)}</span>
+        <h3>${escapeHtml(work.title)}</h3>
+        <p>${escapeHtml(work.description)}</p>
+        ${work.link ? `<a href="${escapeHtml(work.link)}" target="_blank" rel="noopener noreferrer" class="work-link">Explore Project &rarr;</a>` : ''}
+      </div>
+    </article>
+  `).join('');
+
+  const workMedia = document.querySelectorAll('.work-slide');
+  workMedia.forEach((slide) => {
+    const video = slide.querySelector('video');
+    if (!video) return;
+    slide.addEventListener('mouseenter', () => video.play().catch(() => {}));
+    slide.addEventListener('mouseleave', () => {
+      video.pause();
+      video.currentTime = 0;
+    });
+  });
+
+  if (typeof window.Swiper === 'function') {
+    new window.Swiper('.showcase-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      grabCursor: true,
+      keyboard: { enabled: true },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      breakpoints: { 768: { slidesPerView: 2 } }
+    });
+  }
+
+  document.querySelectorAll('.media-box img').forEach((image) => {
+    image.addEventListener('error', () => {
+      if (!image.src.endsWith('media/images/work-placeholder.svg')) {
+        image.src = 'media/images/work-placeholder.svg';
+      }
+    });
+  });
+}

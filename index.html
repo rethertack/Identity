@@ -3,21 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Official digital identity and portfolio of MD Eyasin — system architect, full-stack developer, and hardware innovator." />
+  <meta name="author" content="MD Eyasin" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MD Eyasin — Digital Identity" />
+  <meta property="og:description" content="AI, SaaS, hardware, IoT, Linux infrastructure, and full-stack engineering." />
+  <meta property="og:image" content="media/images/profile.svg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "MD Eyasin",
+    "alternateName": "ইয়াসিন",
+    "jobTitle": "Founder & System Architect",
+    "description": "Full-stack developer, system architect, hardware innovator, and founder of Rethertack.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gazipur",
+      "addressRegion": "Dhaka",
+      "addressCountry": "Bangladesh"
+    },
+    "sameAs": ["https://github.com/mff55951-oss"]
+  }
+  </script>
   <title>MD Eyasin — Digital Identity</title>
+  <link rel="canonical" href="https://mdeyasin.is-a.dev/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link rel="stylesheet" href="src/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Luxury Preloader / Entry Gate -->
-  <div id="entry-gate" class="entry-gate">
+  <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-label="Welcome">
     <div class="gate-content">
       <div class="gate-badge">OFFICIAL DIGITAL IDENTITY</div>
       <h1 class="gate-title">MD EYASIN</h1>
       <p class="gate-sub">Interactive Portfolio &amp; Architecture</p>
-      <button id="enter-btn" class="luxury-btn">
+      <button id="enter-btn" class="luxury-btn" type="button">
         <span>ENTER EXPERIENCE</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
@@ -29,15 +61,15 @@
   <div class="bg-grid"></div>
 
   <!-- Floating Audio Controller -->
-  <div class="audio-dock glass-panel" id="audio-dock">
+  <aside class="audio-dock glass-panel" id="audio-dock" aria-label="Audio controls">
     <div class="visualizer" id="visualizer">
       <span></span><span></span><span></span><span></span>
     </div>
-    <button id="audio-mode-btn" class="dock-btn" title="Switch Voice / BGM">Voice</button>
-    <button id="audio-toggle-btn" class="dock-btn primary-icon" title="Play / Pause">⏸</button>
-  </div>
+    <button id="audio-mode-btn" class="dock-btn" type="button" title="Switch Voice / BGM" aria-label="Switch Voice Intro or Ambient BGM">Voice Intro</button>
+    <button id="audio-toggle-btn" class="dock-btn primary-icon" type="button" title="Play / Pause" aria-label="Play audio">▶</button>
+  </aside>
 
-  <main class="container">
+  <main class="container" id="main-content">
     <!-- Hero Section -->
     <section class="hero reveal">
       <div class="status-pill">
@@ -64,7 +96,7 @@
           </div>
 
           <div class="hero-actions">
-            <button id="save-vcard-btn" class="luxury-btn">
+            <button id="save-vcard-btn" class="luxury-btn" type="button">
               <span>Save My Contact (vCard)</span>
             </button>
             <div id="social-links" class="social-row"></div>
@@ -73,7 +105,7 @@
 
         <div class="hero-visual tilt-card">
           <div class="avatar-frame glass-panel">
-            <img id="hero-avatar" src="media/images/profile.webp" alt="MD Eyasin" onerror="this.src='https://ui-avatars.com/api/?name=MD+Eyasin&background=111&color=d4af37&size=512'" />
+            <img id="hero-avatar" src="media/images/profile.svg" alt="Portrait placeholder for MD Eyasin" width="512" height="512" />
             <div class="frame-shine"></div>
           </div>
         </div>
