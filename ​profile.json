@@ -1,1 +1,77 @@
-
+{
+  "identity": {
+    "name": "MD Eyasin",
+    "localName": "ইয়াসিন",
+    "tagline": "System Architect • Full-Stack Developer • Hardware Innovator",
+    "bio": "Building scalable AI platforms, custom Linux environments, and embedded IoT hardware systems from Bangladesh.",
+    "location": "Gazipur, Dhaka, Bangladesh",
+    "birthDate": "2009-06-13",
+    "avatar": "media/images/profile.webp",
+    "status": "Available for Innovation & Collaboration"
+  },
+  "audio": {
+    "voiceIntro": "media/audio/voice-intro.mp3",
+    "ambientBgm": "media/audio/ambient-bgm.mp3"
+  },
+  "vcard": {
+    "firstName": "MD",
+    "lastName": "Eyasin",
+    "organization": "Rethertack",
+    "title": "Founder & System Architect",
+    "email": "contact@mdeyasin.is-a.dev",
+    "website": "https://mdeyasin.is-a.dev",
+    "note": "Official Digital Identity & Portfolio of MD Eyasin"
+  },
+  "bentoSkills": [
+    {
+      "title": "AI & Scalable SaaS",
+      "subtitle": "Founder @ Rethertack",
+      "description": "Architecting full-stack AI chat platforms, API integrations, and high-efficiency web applications.",
+      "tag": "Core Focus",
+      "size": "large"
+    },
+    {
+      "title": "Hardware & IoT",
+      "subtitle": "ESP32 & Audio Engineering",
+      "description": "Offline Web-OS on microcontrollers, smart home automation, and custom Class-D audio systems.",
+      "tag": "Electronics",
+      "size": "medium"
+    },
+    {
+      "title": "OS & Infrastructure",
+      "subtitle": "Debian & Zero-Cost Cloud",
+      "description": "Lightweight Linux optimization, self-hosted home labs, and serverless edge deployments.",
+      "tag": "Systems",
+      "size": "medium"
+    },
+    {
+      "title": "Full-Stack Engineering",
+      "subtitle": "JS • Python • C++ • React",
+      "description": "Clean UI systems, Flask backends, and hardware-level C++ programming.",
+      "tag": "Development",
+      "size": "wide"
+    }
+  ],
+  "showcase": [
+    {
+      "title": "Rethertack AI Platform",
+      "category": "Full-Stack AI & SaaS",
+      "description": "Multi-model AI chat architecture built for speed, clean aesthetics, and zero-cost scalability.",
+      "image": "media/images/work-1.webp",
+      "video": "media/videos/project-demo-1.mp4",
+      "link": "https://github.com/mff55951-oss"
+    },
+    {
+      "title": "ESP32 Offline Web-OS & Smart Home",
+      "category": "Embedded Systems & IoT",
+      "description": "Local Wi-Fi chatroom, web control panel, and hybrid cloud automation running on ESP32.",
+      "image": "media/images/work-2.webp",
+      "video": "media/videos/project-demo-2.mp4",
+      "link": "https://github.com/mff55951-oss"
+    }
+  ],
+  "socials": [
+    { "name": "GitHub", "url": "https://github.com/mff55951-oss" },
+    { "name": "YouTube", "url": "https://youtube.com" }
+  ]
+}
