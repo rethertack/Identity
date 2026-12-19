@@ -27,6 +27,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     voicePlayer.src = profileData.audio.voiceIntro || '';
     bgmPlayer.src = profileData.audio.ambientBgm || '';
   }
+  if (!voicePlayer.src && !bgmPlayer.src) {
+    document.getElementById('audio-dock').hidden = true;
+  }
 
   const getActiveAudio = () => currentMode === 'voice' ? voicePlayer : bgmPlayer;
 
@@ -107,18 +110,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!profileData?.vcard) return;
     const v = profileData.vcard;
     const escapeVCard = (value = '') => String(value).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-    const vcardContent = [
+    const vcardLines = [
       'BEGIN:VCARD',
       'VERSION:3.0',
       `N:${escapeVCard(v.lastName)};${escapeVCard(v.firstName)};;;`,
       `FN:${escapeVCard(`${v.firstName} ${v.lastName}`)}`,
       `ORG:${escapeVCard(v.organization)}`,
       `TITLE:${escapeVCard(v.title)}`,
-      `EMAIL;TYPE=INTERNET:${escapeVCard(v.email)}`,
       `URL:${escapeVCard(v.website)}`,
       `NOTE:${escapeVCard(v.note)}`,
       'END:VCARD'
-    ].join('\r\n');
+    ];
+    if (v.email) vcardLines.splice(6, 0, `EMAIL;TYPE=INTERNET:${escapeVCard(v.email)}`);
+    const vcardContent = vcardLines.join('\r\n');
 
     const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -143,7 +147,7 @@ function escapeHtml(value) {
 }
 
 function populateSite(data) {
-  const { identity = {}, bentoSkills = [], showcase = [], socials = [] } = data;
+  const { identity = {}, about = {}, vision = '', mission = [], bentoSkills = [], interests = [], technologyGroups = [], showcase = [], philosophy = [], strengths = [], improvements = [], goals = [], values = [], brandStatement = '', socials = [], contact = {} } = data;
 
   document.title = `${identity.name || 'MD Eyasin'} — Digital Identity`;
   document.getElementById('hero-status').textContent = identity.status || 'Available for collaboration';
@@ -152,22 +156,40 @@ function populateSite(data) {
   document.getElementById('hero-tagline').textContent = identity.tagline || '';
   document.getElementById('hero-bio').textContent = identity.bio || '';
   document.getElementById('hero-location').textContent = identity.location || '';
+  document.getElementById('hero-nationality').textContent = identity.nationality || '';
+  document.getElementById('hero-languages').textContent = identity.languages || '';
+
+  document.getElementById('about-lede').textContent = about.lede || '';
+  document.getElementById('about-grid').innerHTML = (about.points || []).map((point) => `
+    <article class="about-card glass-panel">
+      <span>${escapeHtml(point.label)}</span>
+      <p>${escapeHtml(point.text)}</p>
+    </article>
+  `).join('');
+
+  document.getElementById('vision-title').textContent = vision;
+  document.getElementById('mission-list').innerHTML = mission.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 
   const avatar = document.getElementById('hero-avatar');
   if (identity.avatar) {
     avatar.src = identity.avatar;
-    avatar.onerror = () => { avatar.src = 'media/images/profile.svg'; };
+    avatar.onerror = () => {
+      if (!avatar.src.endsWith('/media/images/profile.svg')) {
+        avatar.src = 'media/images/profile.svg';
+      }
+    };
   }
 
-  const birthTime = new Date(identity.birthDate).getTime();
-  const ageElement = document.getElementById('live-age');
-  if (Number.isFinite(birthTime)) {
-    const updateAge = () => {
-      const ageYears = (Date.now() - birthTime) / (1000 * 60 * 60 * 24 * 365.2425);
-      ageElement.textContent = ageYears >= 0 ? `${ageYears.toFixed(8)} yrs` : 'Unavailable';
-    };
-    updateAge();
-    setInterval(updateAge, 80);
+  const companyLogo = document.getElementById('company-logo');
+  if (identity.companyLogo) {
+    companyLogo.src = identity.companyLogo;
+    companyLogo.addEventListener('load', () => {
+      companyLogo.style.display = 'block';
+      document.getElementById('company-mark').hidden = true;
+    }, { once: true });
+    companyLogo.addEventListener('error', () => {
+      companyLogo.style.display = 'none';
+    }, { once: true });
   }
 
   document.getElementById('social-links').innerHTML = socials
@@ -187,16 +209,36 @@ function populateSite(data) {
     </article>
   `).join('');
 
+  document.getElementById('technology-groups').innerHTML = technologyGroups.map((group) => `
+    <article class="technology-group glass-panel ${group.kind === 'learning' ? 'learning' : ''}">
+      <h3>${escapeHtml(group.title)}</h3>
+      <p>${escapeHtml(group.description)}</p>
+      <div class="technology-tags">${group.items.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}</div>
+    </article>
+  `).join('');
+
+  document.getElementById('interests-grid').innerHTML = interests.map((item, index) => `
+    <article class="interest-card glass-panel">
+      <span>${String(index + 1).padStart(2, '0')}</span>
+      <p>${escapeHtml(item)}</p>
+    </article>
+  `).join('');
+
   document.getElementById('showcase-wrapper').innerHTML = showcase.map((work) => `
-    <article class="swiper-slide work-slide glass-panel">
+    <article class="work-slide glass-panel">
       <div class="media-box">
         <img src="${escapeHtml(work.image)}" alt="${escapeHtml(work.title)}" width="800" height="450" loading="lazy" />
         ${work.video ? `<video src="${escapeHtml(work.video)}" muted loop playsinline preload="metadata" aria-label="${escapeHtml(work.title)} preview"></video>` : ''}
       </div>
       <div class="work-info">
-        <span class="work-cat">${escapeHtml(work.category)}</span>
+        <div class="work-topline">
+          <span class="work-cat">${escapeHtml(work.category)}</span>
+          <span class="project-status ${['operational', 'active', 'development', 'experimental', 'concept'].includes(work.tone) ? work.tone : 'concept'}">${escapeHtml(work.status || 'Status not specified')}</span>
+        </div>
         <h3>${escapeHtml(work.title)}</h3>
         <p>${escapeHtml(work.description)}</p>
+        <div class="work-role"><span>Role:</span> ${escapeHtml(work.role || 'Not specified')}</div>
+        <div class="work-tech" aria-label="Technologies">${(work.technologies || []).map((technology) => `<span>${escapeHtml(technology)}</span>`).join('')}</div>
         ${work.link ? `<a href="${escapeHtml(work.link)}" target="_blank" rel="noopener noreferrer" class="work-link">Explore Project &rarr;</a>` : ''}
       </div>
     </article>
@@ -213,17 +255,6 @@ function populateSite(data) {
     });
   });
 
-  if (typeof window.Swiper === 'function') {
-    new window.Swiper('.showcase-swiper', {
-      slidesPerView: 1,
-      spaceBetween: 24,
-      grabCursor: true,
-      keyboard: { enabled: true },
-      pagination: { el: '.swiper-pagination', clickable: true },
-      breakpoints: { 768: { slidesPerView: 2 } }
-    });
-  }
-
   document.querySelectorAll('.media-box img').forEach((image) => {
     image.addEventListener('error', () => {
       if (!image.src.endsWith('media/images/work-placeholder.svg')) {
@@ -231,4 +262,25 @@ function populateSite(data) {
       }
     });
   });
+
+  document.getElementById('philosophy-list').innerHTML = `<h3>Core Principles</h3><ul class="philosophy-list">${philosophy.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+  document.getElementById('strengths-list').innerHTML = strengths.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('improvements-list').innerHTML = improvements.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('goals-list').innerHTML = goals.map((item) => `<li><span>${escapeHtml(item)}</span></li>`).join('');
+  document.getElementById('values-list').innerHTML = values.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('brand-statement').textContent = brandStatement;
+
+  const contactButton = document.getElementById('contact-button');
+  if (contact.email) {
+    contactButton.href = `mailto:${contact.email}`;
+  } else if (contact.website) {
+    contactButton.href = contact.website;
+  } else {
+    contactButton.href = '#contact-options';
+  }
+  if (contact.opportunities?.length) {
+    document.getElementById('contact-options').innerHTML = contact.opportunities
+      .map((opportunity) => `<span>${escapeHtml(opportunity)}</span>`)
+      .join('');
+  }
 }

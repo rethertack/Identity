@@ -1,7 +1,4 @@
-// Register GSAP ScrollTrigger when the CDN library is available.
-if (typeof window.gsap === 'object' && typeof window.ScrollTrigger === 'object') {
-  window.gsap.registerPlugin(window.ScrollTrigger);
-}
+document.body.classList.add('motion-ready');
 
 // Ambient Cursor Glow Follow
 const cursorGlow = document.getElementById('cursor-glow');
@@ -35,28 +32,23 @@ function attachTiltEffect(elements) {
 
 // Scroll Reveal Animations
 function initScrollAnimations() {
-  if (typeof window.gsap !== 'object') {
-    document.querySelectorAll('.reveal').forEach((section) => section.classList.add('revealed'));
+  const sections = document.querySelectorAll('.reveal');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    sections.forEach((section) => section.classList.add('revealed'));
     attachTiltEffect(document.querySelectorAll('.tilt-card'));
     return;
   }
 
-  window.gsap.utils.toArray('.reveal').forEach((section) => {
-    window.gsap.fromTo(
-      section,
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 85%',
-          once: true
-        }
-      }
-    );
+  const observer = new IntersectionObserver((entries, activeObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('revealed');
+      activeObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+
+  sections.forEach((section) => {
+    observer.observe(section);
   });
 
   attachTiltEffect(document.querySelectorAll('.tilt-card'));
