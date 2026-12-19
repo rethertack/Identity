@@ -14,6 +14,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const entryGate = document.getElementById('entry-gate');
   const enterBtn = document.getElementById('enter-btn');
+  const contactForm = document.getElementById('contact-form');
+  const contactSubmit = document.getElementById('contact-submit');
+  const contactStatus = document.getElementById('contact-status');
+  const contactResponseFrame = document.getElementById('contact-response-frame');
   const voicePlayer = document.getElementById('voice-player');
   const bgmPlayer = document.getElementById('bgm-player');
   const modeBtn = document.getElementById('audio-mode-btn');
@@ -30,6 +34,69 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!voicePlayer.src && !bgmPlayer.src) {
     document.getElementById('audio-dock').hidden = true;
   }
+
+  const contactEndpoint = profileData?.contact?.appsScriptUrl || '';
+  let contactEndpointValid = false;
+  let activeContactRequest = '';
+  let contactTimeout;
+  try {
+    const endpointUrl = new URL(contactEndpoint);
+    if (endpointUrl.protocol === 'https:'
+      && endpointUrl.hostname === 'script.google.com'
+      && /^\/macros\/s\/[^/]+\/exec$/.test(endpointUrl.pathname)) {
+      contactForm.action = endpointUrl.href;
+      contactEndpointValid = true;
+      contactSubmit.disabled = result.status === 'partial';
+      contactStatus.textContent = 'Your message will be sent to the configured email and WhatsApp destinations.';
+    } else {
+      contactStatus.textContent = 'The contact form is not configured yet. Please try again later.';
+    }
+  } catch {
+    contactStatus.textContent = 'The contact form is not configured yet. Please try again later.';
+  }
+
+  window.addEventListener('message', (event) => {
+    const result = event.data;
+    if (event.source !== contactResponseFrame.contentWindow
+      || !result
+      || result.channel !== 'identity-contact-form'
+      || result.requestId !== activeContactRequest) return;
+
+    window.clearTimeout(contactTimeout);
+    contactSubmit.disabled = false;
+    contactForm.removeAttribute('aria-busy');
+    contactStatus.textContent = result.message || 'The inquiry could not be confirmed. Please try again later.';
+    contactStatus.dataset.state = result.status || 'error';
+    if (result.status === 'success') contactForm.reset();
+  });
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!contactEndpointValid || !contactForm.reportValidity()) {
+      contactStatus.textContent = 'The contact form is not configured yet. Please try again later.';
+      return;
+    }
+
+    activeContactRequest = window.crypto?.randomUUID
+      ? window.crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    contactForm.elements.namedItem('origin').value = window.location.origin;
+    contactForm.elements.namedItem('request_id').value = activeContactRequest;
+    contactSubmit.disabled = true;
+    contactForm.setAttribute('aria-busy', 'true');
+    contactStatus.textContent = 'Sending your inquiry…';
+    contactStatus.dataset.state = 'sending';
+    contactForm.submit();
+
+    window.clearTimeout(contactTimeout);
+    contactTimeout = window.setTimeout(() => {
+      if (!contactSubmit.disabled) return;
+      contactSubmit.disabled = false;
+      contactForm.removeAttribute('aria-busy');
+      contactStatus.textContent = 'No confirmation was received. Please wait before trying again.';
+      contactStatus.dataset.state = 'error';
+    }, 30000);
+  });
 
   const getActiveAudio = () => currentMode === 'voice' ? voicePlayer : bgmPlayer;
 
@@ -176,6 +243,7 @@ function populateSite(data) {
     avatar.onerror = () => {
       if (!avatar.src.endsWith('/media/images/profile.svg')) {
         avatar.src = 'media/images/profile.svg';
+        avatar.alt = 'Illustrated portrait placeholder for Md Eyasin';
       }
     };
   }
@@ -225,7 +293,7 @@ function populateSite(data) {
   `).join('');
 
   document.getElementById('showcase-wrapper').innerHTML = showcase.map((work) => `
-    <article class="work-slide glass-panel">
+    <article class="work-slide glass-panel" data-project-type="${escapeHtml(work.type || 'other')}">
       <div class="media-box">
         <img src="${escapeHtml(work.image)}" alt="${escapeHtml(work.title)}" width="800" height="450" loading="lazy" />
         ${work.video ? `<video src="${escapeHtml(work.video)}" muted loop playsinline preload="metadata" aria-label="${escapeHtml(work.title)} preview"></video>` : ''}
@@ -259,8 +327,37 @@ function populateSite(data) {
     image.addEventListener('error', () => {
       if (!image.src.endsWith('media/images/work-placeholder.svg')) {
         image.src = 'media/images/work-placeholder.svg';
+        image.alt = `Placeholder artwork for ${image.alt}`;
+        image.classList.add('is-placeholder');
       }
     });
+  });
+
+  const projectFilters = document.getElementById('project-filters');
+  projectFilters.addEventListener('click', (event) => {
+    const filterButton = event.target.closest('button[data-filter]');
+    if (!filterButton) return;
+    const selectedFilter = filterButton.dataset.filter;
+    const cards = document.querySelectorAll('.work-slide');
+    let visibleCount = 0;
+
+    projectFilters.querySelectorAll('button[data-filter]').forEach((button) => {
+      const selected = button === filterButton;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+
+    cards.forEach((card) => {
+      const type = card.dataset.projectType;
+      const matches = selectedFilter === 'all'
+        || type === selectedFilter
+        || (selectedFilter === 'business' && type === 'venture');
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    document.getElementById('project-filter-status').textContent =
+      `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}.`;
   });
 
   document.getElementById('philosophy-list').innerHTML = `<h3>Core Principles</h3><ul class="philosophy-list">${philosophy.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
@@ -269,18 +366,10 @@ function populateSite(data) {
   document.getElementById('goals-list').innerHTML = goals.map((item) => `<li><span>${escapeHtml(item)}</span></li>`).join('');
   document.getElementById('values-list').innerHTML = values.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
   document.getElementById('brand-statement').textContent = brandStatement;
-
-  const contactButton = document.getElementById('contact-button');
-  if (contact.email) {
-    contactButton.href = `mailto:${contact.email}`;
-  } else if (contact.website) {
-    contactButton.href = contact.website;
-  } else {
-    contactButton.href = '#contact-options';
-  }
   if (contact.opportunities?.length) {
     document.getElementById('contact-options').innerHTML = contact.opportunities
       .map((opportunity) => `<span>${escapeHtml(opportunity)}</span>`)
       .join('');
   }
+
 }

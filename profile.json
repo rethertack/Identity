@@ -7,8 +7,8 @@
     "location": "Gazipur, Bangladesh",
     "nationality": "Bangladeshi",
     "languages": "Bengali · English",
-    "avatar": "media/images/profile.svg",
-    "companyLogo": "",
+    "avatar": "media/images/1791479421551.jpg",
+    "companyLogo": "media/images/1791914324333.jpg",
     "status": "Building Systems & Exploring Opportunities"
   },
   "about": {
@@ -162,7 +162,7 @@
       "role": "Founder / Project Developer",
       "type": "ai",
       "technologies": ["HTML", "Tailwind CSS", "Firebase Auth", "Firestore", "Apps Script", "OpenRouter", "DeepSeek"],
-      "image": "media/images/work-2.svg"
+      "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Nexus Pro",
@@ -239,7 +239,7 @@
       "role": "System Architect / Administrator",
       "type": "infrastructure",
       "technologies": ["Debian 13", "Docker", "Docker Compose", "CasaOS", "Tailscale", "AdGuard Home", "Ollama", "Open WebUI"],
-      "image": "media/images/work-2.svg"
+      "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Rethertack GameStation",
@@ -333,8 +333,7 @@
   "brandStatement": "I don't want to build just another digital product. I want to build systems that work together, solve meaningful problems and create long-term value.",
   "socials": [],
   "contact": {
-    "email": "",
-    "website": "",
+    "appsScriptUrl": "",
     "opportunities": [
       "Business Inquiries",
       "Technology Partnerships",
