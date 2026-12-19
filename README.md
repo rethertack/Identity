@@ -1,6 +1,6 @@
 # Md Eyasin — Official Digital Identity
 
-Production portfolio hosted on GitHub Pages at [retheridentity.is-a.dev](https://retheridentity.is-a.dev).
+Production portfolio hosted on GitHub Pages at [rethertack.github.io/Identity](https://rethertack.github.io/Identity/).
 
 ## Editing
 
@@ -24,4 +24,4 @@ When the photo or logo is absent, the page uses the built-in portrait and Rether
 
 ## Deployment
 
-The repository deploys automatically through `.github/workflows/static.yml` whenever `main` is updated. GitHub Pages must use **GitHub Actions** as the deployment source.
+The repository deploys automatically through `.github/workflows/static.yml` whenever `main` is updated. GitHub Pages must use **GitHub Actions** as the deployment source. The project site URL is `https://rethertack.github.io/Identity/`; this repository does not use a custom domain.

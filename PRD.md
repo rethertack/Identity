@@ -16,7 +16,7 @@ Provide a permanent, ad-free, globally accessible portfolio hosted on GitHub Pag
 - Responsive, keyboard-accessible, and reduced-motion-aware interface.
 - Secure external links and local fallbacks for missing media.
 - Automated GitHub Pages deployment from the `main` branch.
-- Custom domain support through `CNAME`.
+- Project site hosted at `https://rethertack.github.io/Identity/`.
 
 ## Media
 
