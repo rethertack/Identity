@@ -1199,42 +1199,42 @@ body.motion-ready .reveal.revealed {
   .container {
     padding-top: 104px;
   }
-
-  @media (max-width: 520px) {
-    .container {
-      padding-left: 18px;
-      padding-right: 18px;
-    }
-    .nav-brand {
-      gap: 7px;
-    }
-    .brand-wordmark {
-      font-size: 0.67rem;
-    }
-    .hero-meta {
-      gap: 18px;
-    }
-    .founder-chip {
-      right: 0;
-      bottom: -18px;
-      padding: 9px 11px;
-    }
-    .work-topline {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-    .project-grid {
-      grid-template-columns: 1fr;
-    }
-    .journey-grid {
-      grid-template-columns: 1fr;
-    }
-    .contact-section {
-      padding: 26px 20px;
-    }
-  }
   .gate-sub {
     margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .nav-brand {
+    gap: 7px;
+  }
+  .brand-wordmark {
+    font-size: 0.67rem;
+  }
+  .hero-meta {
+    gap: 18px;
+  }
+  .founder-chip {
+    right: 0;
+    bottom: -18px;
+    padding: 9px 11px;
+  }
+  .work-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-section {
+    padding: 26px 20px;
   }
 }
 
