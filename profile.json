@@ -1,6 +1,6 @@
 {
   "identity": {
-    "name": "MD Eyasin",
+    "name": "Md Eyasin",
     "localName": "ইয়াসিন",
     "tagline": "AI Systems Builder | Technology Entrepreneur",
     "bio": "I am an ambitious technology entrepreneur and system-level builder focused on Artificial Intelligence, software architecture, scalable SaaS platforms, backend infrastructure, and system optimization.",
@@ -8,6 +8,7 @@
     "nationality": "Bangladeshi",
     "languages": "Bengali · English",
     "avatar": "media/images/profile.svg",
+    "companyLogo": "",
     "status": "Building Systems & Exploring Opportunities"
   },
   "about": {
@@ -29,18 +30,13 @@
     "Form international technology partnerships",
     "Turn ideas into working experiments"
   ],
-  "audio": {
-    "voiceIntro": "media/audio/voice-intro.mp3",
-    "ambientBgm": "media/audio/ambient-bgm.mp3"
-  },
   "vcard": {
-    "firstName": "MD",
+    "firstName": "Md",
     "lastName": "Eyasin",
     "organization": "Rethertack",
-    "title": "Founder & System Architect",
-    "email": "contact@retheridentity.is-a.dev",
+    "title": "AI Systems Builder & Technology Entrepreneur",
     "website": "https://retheridentity.is-a.dev",
-    "note": "Official Digital Identity & Portfolio of MD Eyasin"
+    "note": "AI systems, software and infrastructure experiments. Independent builder based in Bangladesh."
   },
   "bentoSkills": [
     {
@@ -97,62 +93,186 @@
     "Graphic Design",
     "Photo & Video Editing"
   ],
+  "technologyGroups": [
+    {
+      "title": "Worked With",
+      "description": "Tools used in personal projects, experiments, configurations or development workflows.",
+      "kind": "experience",
+      "items": [
+        "Debian Linux",
+        "Linux Server Administration",
+        "Docker",
+        "Docker Compose",
+        "CasaOS",
+        "Tailscale",
+        "AdGuard Home",
+        "Open WebUI",
+        "Ollama",
+        "GitHub",
+        "HTML5",
+        "Tailwind CSS",
+        "Firebase Authentication",
+        "Firebase Firestore",
+        "Google Apps Script",
+        "OpenRouter API",
+        "DeepSeek API"
+      ]
+    },
+    {
+      "title": "Learning & Exploring",
+      "description": "Current learning areas and technologies under exploration.",
+      "kind": "learning",
+      "items": [
+        "AI Systems & Local LLMs",
+        "AI Agent Architecture",
+        "SaaS Development",
+        "API Platform Development",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Backend Development",
+        "Database Architecture",
+        "Cloud Infrastructure",
+        "Automation Systems",
+        "ESP32 & IoT",
+        "Application Security",
+        "Performance Optimization",
+        "Software Architecture"
+      ]
+    }
+  ],
   "showcase": [
     {
       "title": "Rethertack",
       "category": "Technology & Business Initiative",
-      "description": "A technology initiative for digital products, AI solutions, software platforms and business infrastructure.",
-      "image": "media/images/work-1.svg",
-      "link": "https://github.com/mff55951-oss"
+      "description": "A technology venture focused on software products, AI-powered solutions, digital infrastructure and future technology initiatives.",
+      "status": "Active Business Initiative",
+      "tone": "active",
+      "role": "Founder / Owner",
+      "type": "venture",
+      "technologies": [],
+      "image": "media/images/work-1.svg"
     },
     {
       "title": "Hacker Workflow AI",
       "category": "AI-Assisted Productivity",
-      "description": "An AI-powered web platform concept for intelligent workflows, conversational interaction and API integration.",
+      "description": "An AI-powered web platform focused on intelligent workflows and AI-assisted productivity.",
+      "status": "In Development / Experimental",
+      "tone": "development",
+      "role": "Founder / Project Developer",
+      "type": "ai",
+      "technologies": ["HTML", "Tailwind CSS", "Firebase Auth", "Firestore", "Apps Script", "OpenRouter", "DeepSeek"],
       "image": "media/images/work-2.svg"
+    },
+    {
+      "title": "Nexus Pro",
+      "category": "Technology Ecosystem",
+      "description": "A planned technology and AI ecosystem focused on interconnected digital solutions.",
+      "status": "Concept / Planning",
+      "tone": "concept",
+      "role": "Project Founder",
+      "type": "ai",
+      "technologies": [],
+      "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Nexus Universe AI",
       "category": "Interconnected AI Ecosystem",
-      "description": "Exploration of interconnected AI-powered digital products and services.",
+      "description": "An envisioned AI-centered ecosystem bringing multiple intelligent capabilities together.",
+      "status": "Concept / Planning",
+      "tone": "concept",
+      "role": "Project Founder",
+      "type": "ai",
+      "technologies": [],
       "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Poor AI",
       "category": "AI Product Initiative",
-      "description": "An AI-related product initiative currently under development.",
+      "description": "An AI-focused experimental initiative within a broader set of technology projects.",
+      "status": "Concept / Status to Be Verified",
+      "tone": "concept",
+      "role": "Project Founder",
+      "type": "ai",
+      "technologies": [],
       "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "GSCA AI Pro / Help Chat",
       "category": "AI Support System",
-      "description": "An AI-assisted support and conversational system concept.",
+      "description": "An AI-powered assistance and conversational support system.",
+      "status": "Planning / Status to Be Verified",
+      "tone": "experimental",
+      "role": "Project Developer",
+      "type": "ai",
+      "technologies": [],
       "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Personal AI Project Builder",
       "category": "Project Planning Platform",
-      "description": "A concept to transform ideas into structured projects and practical development plans.",
+      "description": "A planned platform to help users develop software projects with AI assistance.",
+      "status": "Concept / Planning",
+      "tone": "concept",
+      "role": "Project Founder",
+      "type": "ai",
+      "technologies": [],
       "image": "media/images/work-placeholder.svg"
     },
     {
-      "title": "Neurostack AI API",
+      "title": "NeuroStack AI API Platform",
       "category": "AI API Platform",
-      "description": "A platform concept for integrating AI capabilities into digital applications.",
+      "description": "A planned AI API platform focused on AI-powered services and developer-oriented infrastructure.",
+      "status": "Concept / Planning",
+      "tone": "concept",
+      "role": "Project Founder",
+      "type": "ai",
+      "technologies": [],
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "Rethertack HomeGuard",
+      "category": "Home Server & Infrastructure",
+      "description": "A personal home-server project for local services, private networking, local AI models, DNS management and remote access.",
+      "status": "Operational Components / Ongoing Development",
+      "tone": "operational",
+      "role": "System Architect / Administrator",
+      "type": "infrastructure",
+      "technologies": ["Debian 13", "Docker", "Docker Compose", "CasaOS", "Tailscale", "AdGuard Home", "Ollama", "Open WebUI"],
+      "image": "media/images/work-2.svg"
+    },
+    {
+      "title": "Rethertack GameStation",
+      "category": "Gaming Server Experiment",
+      "description": "An experimental personal gaming server concept for lightweight local gaming, game storage, TV gaming and remote access.",
+      "status": "Planning / Experimental",
+      "tone": "experimental",
+      "role": "Project Architect",
+      "type": "infrastructure",
+      "technologies": ["Debian 13", "Linux Gaming", "Remote Access"],
       "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "Trend Closet",
       "category": "Fashion & E-Commerce",
-      "description": "A clothing business focused on products, digital branding and online commerce. “Your Style, Your Statement.”",
+      "description": "A fashion and clothing business initiative focused on products, digital branding and online commerce. “Your Style, Your Statement.”",
+      "status": "Business Initiative / Website Development",
+      "tone": "development",
+      "role": "Business Owner / Project Lead",
+      "type": "business",
+      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS"],
       "image": "media/images/work-placeholder.svg"
     },
     {
       "title": "PC Builder Platform",
       "category": "Commerce & Configuration",
-      "description": "A platform concept for compatibility, pricing, inventory, orders, assembly, quality control and warranty.",
-      "image": "media/images/work-2.svg",
-      "link": ""
+      "description": "A platform concept for component compatibility, pricing, inventory, orders, assembly, quality control and warranty.",
+      "status": "Concept / Planning",
+      "tone": "concept",
+      "role": "Concept Developer",
+      "type": "business",
+      "technologies": [],
+      "image": "media/images/work-placeholder.svg"
     }
   ],
   "philosophy": [
@@ -211,11 +331,17 @@
     "Long-term Thinking"
   ],
   "brandStatement": "I don't want to build just another digital product. I want to build systems that work together, solve meaningful problems and create long-term value.",
-  "socials": [
-    { "name": "GitHub", "url": "https://github.com/mff55951-oss" }
-  ],
+  "socials": [],
   "contact": {
     "email": "",
-    "website": "https://retheridentity.is-a.dev"
+    "website": "",
+    "opportunities": [
+      "Business Inquiries",
+      "Technology Partnerships",
+      "AI & SaaS Development",
+      "Project Collaboration",
+      "Software Development Opportunities",
+      "Strategic Partnerships"
+    ]
   }
 }
