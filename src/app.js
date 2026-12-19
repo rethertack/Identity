@@ -143,7 +143,7 @@ function escapeHtml(value) {
 }
 
 function populateSite(data) {
-  const { identity = {}, bentoSkills = [], showcase = [], socials = [] } = data;
+  const { identity = {}, about = {}, vision = '', mission = [], bentoSkills = [], interests = [], showcase = [], philosophy = [], strengths = [], improvements = [], goals = [], values = [], brandStatement = '', socials = [], contact = {} } = data;
 
   document.title = `${identity.name || 'MD Eyasin'} — Digital Identity`;
   document.getElementById('hero-status').textContent = identity.status || 'Available for collaboration';
@@ -152,22 +152,24 @@ function populateSite(data) {
   document.getElementById('hero-tagline').textContent = identity.tagline || '';
   document.getElementById('hero-bio').textContent = identity.bio || '';
   document.getElementById('hero-location').textContent = identity.location || '';
+  document.getElementById('hero-nationality').textContent = identity.nationality || '';
+  document.getElementById('hero-languages').textContent = identity.languages || '';
+
+  document.getElementById('about-lede').textContent = about.lede || '';
+  document.getElementById('about-grid').innerHTML = (about.points || []).map((point) => `
+    <article class="about-card glass-panel">
+      <span>${escapeHtml(point.label)}</span>
+      <p>${escapeHtml(point.text)}</p>
+    </article>
+  `).join('');
+
+  document.getElementById('vision-title').textContent = vision;
+  document.getElementById('mission-list').innerHTML = mission.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 
   const avatar = document.getElementById('hero-avatar');
   if (identity.avatar) {
     avatar.src = identity.avatar;
     avatar.onerror = () => { avatar.src = 'media/images/profile.svg'; };
-  }
-
-  const birthTime = new Date(identity.birthDate).getTime();
-  const ageElement = document.getElementById('live-age');
-  if (Number.isFinite(birthTime)) {
-    const updateAge = () => {
-      const ageYears = (Date.now() - birthTime) / (1000 * 60 * 60 * 24 * 365.2425);
-      ageElement.textContent = ageYears >= 0 ? `${ageYears.toFixed(8)} yrs` : 'Unavailable';
-    };
-    updateAge();
-    setInterval(updateAge, 80);
   }
 
   document.getElementById('social-links').innerHTML = socials
@@ -184,6 +186,13 @@ function populateSite(data) {
       <h3>${escapeHtml(item.title)}</h3>
       <div class="bento-sub">${escapeHtml(item.subtitle)}</div>
       <p>${escapeHtml(item.description)}</p>
+    </article>
+  `).join('');
+
+  document.getElementById('interests-grid').innerHTML = interests.map((item, index) => `
+    <article class="interest-card glass-panel">
+      <span>${String(index + 1).padStart(2, '0')}</span>
+      <p>${escapeHtml(item)}</p>
     </article>
   `).join('');
 
@@ -231,4 +240,20 @@ function populateSite(data) {
       }
     });
   });
+
+  document.getElementById('philosophy-list').innerHTML = `<h3>Core Principles</h3><ul class="philosophy-list">${philosophy.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+  document.getElementById('strengths-list').innerHTML = strengths.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('improvements-list').innerHTML = improvements.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('goals-list').innerHTML = goals.map((item) => `<li><span>${escapeHtml(item)}</span></li>`).join('');
+  document.getElementById('values-list').innerHTML = values.map((item) => `<span>${escapeHtml(item)}</span>`).join('');
+  document.getElementById('brand-statement').textContent = brandStatement;
+
+  const contactButton = document.getElementById('contact-button');
+  if (contact.email) {
+    contactButton.href = `mailto:${contact.email}`;
+  } else if (contact.website) {
+    contactButton.href = contact.website;
+  } else {
+    contactButton.href = '#contact';
+  }
 }

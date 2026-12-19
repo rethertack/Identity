@@ -60,6 +60,16 @@
   <div class="cursor-glow" id="cursor-glow"></div>
   <div class="bg-grid"></div>
 
+  <nav class="top-nav glass-panel" aria-label="Primary navigation">
+    <a class="nav-brand" href="#main-content" aria-label="MD Eyasin home">ME<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#domains">Expertise</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Journey</a>
+    </div>
+  </nav>
+
   <!-- Floating Audio Controller -->
   <aside class="audio-dock glass-panel" id="audio-dock" aria-label="Audio controls">
     <div class="visualizer" id="visualizer">
@@ -90,8 +100,12 @@
               <span class="meta-val" id="hero-location">Bangladesh</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">LIVE AGE</span>
-              <span class="meta-val" id="live-age">17.00000000</span>
+              <span class="meta-label">NATIONALITY</span>
+              <span class="meta-val" id="hero-nationality">Bangladeshi</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">LANGUAGES</span>
+              <span class="meta-val" id="hero-languages">Bengali · English</span>
             </div>
           </div>
 
@@ -112,8 +126,36 @@
       </div>
     </section>
 
-    <!-- Bento Grid Section -->
+    <!-- About & Identity -->
+    <section class="section reveal" id="about">
+      <div class="section-header split-header">
+        <div>
+          <span class="section-tag">IDENTITY &amp; PURPOSE</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+        <p class="section-lede" id="about-lede"></p>
+      </div>
+      <div id="about-grid" class="about-grid"></div>
+    </section>
+
+    <!-- Vision & Mission -->
     <section class="section reveal">
+      <div class="purpose-grid">
+        <article class="purpose-card glass-panel vision-card">
+          <span class="purpose-index">01</span>
+          <span class="section-tag">MY VISION</span>
+          <h2 id="vision-title"></h2>
+        </article>
+        <article class="purpose-card glass-panel mission-card">
+          <span class="purpose-index">02</span>
+          <span class="section-tag">MY MISSION</span>
+          <ul id="mission-list" class="mission-list"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bento Grid Section -->
+    <section class="section reveal" id="domains">
       <div class="section-header">
         <span class="section-tag">CAPABILITIES &amp; ARCHITECTURE</span>
         <h2 class="section-title">Core Domains</h2>
@@ -121,8 +163,17 @@
       <div id="bento-grid" class="bento-grid"></div>
     </section>
 
-    <!-- Media & Project Showcase Slider -->
+    <!-- Interests -->
     <section class="section reveal">
+      <div class="section-header">
+        <span class="section-tag">CURIOSITY &amp; FOCUS</span>
+        <h2 class="section-title">Core Interests</h2>
+      </div>
+      <div id="interests-grid" class="interest-grid"></div>
+    </section>
+
+    <!-- Media & Project Showcase Slider -->
+    <section class="section reveal" id="projects">
       <div class="section-header">
         <span class="section-tag">GALLERY &amp; DEPLOYMENTS</span>
         <h2 class="section-title">Selected Works</h2>
@@ -131,6 +182,61 @@
         <div class="swiper-wrapper" id="showcase-wrapper"></div>
         <div class="swiper-pagination"></div>
       </div>
+    </section>
+
+    <!-- Philosophy, Strengths & Improvement -->
+    <section class="section reveal">
+      <div class="section-header split-header">
+        <div>
+          <span class="section-tag">THE WAY I BUILD</span>
+          <h2 class="section-title">Working Philosophy</h2>
+        </div>
+      </div>
+      <div class="principles-layout">
+        <div id="philosophy-list" class="principles-column"></div>
+        <div class="principles-column">
+          <h3>Personal Strengths</h3>
+          <div id="strengths-list" class="tag-list"></div>
+        </div>
+        <div class="principles-column improving-column">
+          <h3>Areas I'm Improving</h3>
+          <div id="improvements-list" class="tag-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals & Values -->
+    <section class="section reveal" id="goals">
+      <div class="goals-layout">
+        <article class="goals-panel glass-panel">
+          <span class="section-tag">LONG-TERM GOALS</span>
+          <h2>What I’m Building Toward</h2>
+          <ol id="goals-list" class="goals-list"></ol>
+        </article>
+        <article class="values-panel glass-panel">
+          <span class="section-tag">PROFESSIONAL VALUES</span>
+          <h2>Guiding Principles</h2>
+          <div id="values-list" class="value-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Brand Statement -->
+    <section class="section reveal">
+      <blockquote class="brand-statement glass-panel">
+        <span class="quote-mark">“</span>
+        <p id="brand-statement"></p>
+      </blockquote>
+    </section>
+
+    <!-- Contact -->
+    <section class="section reveal contact-section" id="contact">
+      <div>
+        <span class="section-tag">START A CONVERSATION</span>
+        <h2>Let’s build something meaningful.</h2>
+        <p>Open to professional collaboration, technology projects, international partnerships and thoughtful product opportunities.</p>
+      </div>
+      <a id="contact-button" class="luxury-btn" href="#contact">View Contact Options <span aria-hidden="true">→</span></a>
     </section>
   </main>
 

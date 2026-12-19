@@ -2,13 +2,33 @@
   "identity": {
     "name": "MD Eyasin",
     "localName": "ইয়াসিন",
-    "tagline": "System Architect • Full-Stack Developer • Hardware Innovator",
-    "bio": "Building scalable AI platforms, custom Linux environments, and embedded IoT hardware systems from Bangladesh.",
-    "location": "Gazipur, Dhaka, Bangladesh",
-    "birthDate": "2009-06-13",
+    "tagline": "AI Systems Builder | Technology Entrepreneur",
+    "bio": "I am an ambitious technology entrepreneur and system-level builder focused on Artificial Intelligence, software architecture, scalable SaaS platforms, backend infrastructure, and system optimization.",
+    "location": "Gazipur, Bangladesh",
+    "nationality": "Bangladeshi",
+    "languages": "Bengali · English",
     "avatar": "media/images/profile.svg",
-    "status": "Available for Innovation & Collaboration"
+    "status": "Building Systems & Exploring Opportunities"
   },
+  "about": {
+    "lede": "My goal is to build practical, scalable, and commercially valuable technology ecosystems rather than isolated software features.",
+    "points": [
+      {"label": "System-Level Thinking", "text": "I explore infrastructure, backend architecture, databases, APIs, authentication, security, performance and user experience."},
+      {"label": "Practical Experimentation", "text": "I learn by configuring real systems, developing working prototypes and evaluating what is useful in production."},
+      {"label": "Entrepreneurial Vision", "text": "I focus on transforming innovative ideas into transparent, maintainable and commercially sustainable technology products."}
+    ]
+  },
+  "vision": "To build a connected technology ecosystem that creates useful AI solutions, scalable software platforms and sustainable digital opportunities.",
+  "mission": [
+    "Build practical AI-powered applications",
+    "Develop scalable SaaS products",
+    "Explore infrastructure and system architecture",
+    "Create reliable and secure ecosystems",
+    "Solve real-world problems",
+    "Build sustainable technology ventures",
+    "Form international technology partnerships",
+    "Turn ideas into working experiments"
+  ],
   "audio": {
     "voiceIntro": "media/audio/voice-intro.mp3",
     "ambientBgm": "media/audio/ambient-bgm.mp3"
@@ -24,51 +44,178 @@
   },
   "bentoSkills": [
     {
-      "title": "AI & Scalable SaaS",
-      "subtitle": "Founder @ Rethertack",
-      "description": "Architecting full-stack AI chat platforms, API integrations, and high-efficiency web applications.",
-      "tag": "Core Focus",
+      "title": "AI & Automation",
+      "subtitle": "LLMs • AI Agents • API Integration",
+      "description": "Experimenting with local and hosted AI models, OpenRouter, DeepSeek, intelligent workflows and AI-assisted applications.",
+      "tag": "Primary Focus",
       "size": "large"
     },
     {
-      "title": "Hardware & IoT",
-      "subtitle": "ESP32 & Audio Engineering",
-      "description": "Offline Web-OS on microcontrollers, smart home automation, and custom Class-D audio systems.",
-      "tag": "Electronics",
+      "title": "System Architecture",
+      "subtitle": "Backend • Databases • APIs",
+      "description": "Planning modular systems with Firebase, Firestore, APIs, authentication concepts and maintainable infrastructure.",
+      "tag": "Engineering",
       "size": "medium"
     },
     {
-      "title": "OS & Infrastructure",
-      "subtitle": "Debian & Zero-Cost Cloud",
-      "description": "Lightweight Linux optimization, self-hosted home labs, and serverless edge deployments.",
-      "tag": "Systems",
+      "title": "Linux & Infrastructure",
+      "subtitle": "Docker • DevOps • Self-Hosting",
+      "description": "Debian 13 server setup, Docker, CasaOS, Tailscale, AdGuard Home, Ollama and local AI infrastructure.",
+      "tag": "Infrastructure",
       "size": "medium"
     },
     {
-      "title": "Full-Stack Engineering",
-      "subtitle": "JS • Python • C++ • React",
-      "description": "Clean UI systems, Flask backends, and hardware-level C++ programming.",
-      "tag": "Development",
+      "title": "Web Product Development",
+      "subtitle": "HTML • Tailwind • Firebase",
+      "description": "Building interactive web interfaces and product prototypes with Firebase Authentication and Firestore.",
+      "tag": "Digital Products",
       "size": "wide"
+    },
+    {
+      "title": "Learning & Exploring",
+      "subtitle": "React • TypeScript • SaaS",
+      "description": "Currently learning React, TypeScript, Vite, SaaS development, backend systems, security and cloud infrastructure.",
+      "tag": "In Progress",
+      "size": "medium"
     }
+  ],
+  "interests": [
+    "Artificial Intelligence & Machine Learning",
+    "AI Agents & Automation",
+    "Software Architecture",
+    "Backend Engineering",
+    "Linux & Operating Systems",
+    "Server Infrastructure & Self-Hosting",
+    "Cloud Computing & DevOps",
+    "API Development",
+    "SaaS Product Development",
+    "Cybersecurity & Optimization",
+    "Database Architecture",
+    "Web Application Development",
+    "Business Strategy",
+    "Digital Entrepreneurship",
+    "Graphic Design",
+    "Photo & Video Editing"
   ],
   "showcase": [
     {
-      "title": "Rethertack AI Platform",
-      "category": "Full-Stack AI & SaaS",
-      "description": "Multi-model AI chat architecture built for speed, clean aesthetics, and zero-cost scalability.",
+      "title": "Rethertack",
+      "category": "Technology & Business Initiative",
+      "description": "A technology initiative for digital products, AI solutions, software platforms and business infrastructure.",
       "image": "media/images/work-1.svg",
       "link": "https://github.com/mff55951-oss"
     },
     {
-      "title": "ESP32 Offline Web-OS & Smart Home",
-      "category": "Embedded Systems & IoT",
-      "description": "Local Wi-Fi chatroom, web control panel, and hybrid cloud automation running on ESP32.",
+      "title": "Hacker Workflow AI",
+      "category": "AI-Assisted Productivity",
+      "description": "An AI-powered web platform concept for intelligent workflows, conversational interaction and API integration.",
+      "image": "media/images/work-2.svg"
+    },
+    {
+      "title": "Nexus Universe AI",
+      "category": "Interconnected AI Ecosystem",
+      "description": "Exploration of interconnected AI-powered digital products and services.",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "Poor AI",
+      "category": "AI Product Initiative",
+      "description": "An AI-related product initiative currently under development.",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "GSCA AI Pro / Help Chat",
+      "category": "AI Support System",
+      "description": "An AI-assisted support and conversational system concept.",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "Personal AI Project Builder",
+      "category": "Project Planning Platform",
+      "description": "A concept to transform ideas into structured projects and practical development plans.",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "Neurostack AI API",
+      "category": "AI API Platform",
+      "description": "A platform concept for integrating AI capabilities into digital applications.",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "Trend Closet",
+      "category": "Fashion & E-Commerce",
+      "description": "A clothing business focused on products, digital branding and online commerce. “Your Style, Your Statement.”",
+      "image": "media/images/work-placeholder.svg"
+    },
+    {
+      "title": "PC Builder Platform",
+      "category": "Commerce & Configuration",
+      "description": "A platform concept for compatibility, pricing, inventory, orders, assembly, quality control and warranty.",
       "image": "media/images/work-2.svg",
-      "link": "https://github.com/mff55951-oss"
+      "link": ""
     }
   ],
+  "philosophy": [
+    "Understand the complete system before implementation",
+    "Build practical, usable first versions",
+    "Maintain clear and maintainable architecture",
+    "Prioritize execution over endless planning",
+    "Validate ideas before scaling",
+    "Build modular systems",
+    "Keep security and scalability in mind",
+    "Learn through hands-on experimentation"
+  ],
+  "strengths": [
+    "System-level thinking",
+    "Long-term vision",
+    "Architectural curiosity",
+    "Strong interest in technology",
+    "Creative problem-solving",
+    "Business awareness",
+    "Interconnected ecosystems",
+    "Willingness to learn"
+  ],
+  "improvements": [
+    "Reduce simultaneous commitments",
+    "Avoid unnecessary overengineering",
+    "Ship products faster",
+    "Validate ideas earlier",
+    "Improve consistency",
+    "Prioritize measurable outcomes",
+    "Strengthen implementation skills",
+    "Improve time management"
+  ],
+  "goals": [
+    "Become a capable technology entrepreneur",
+    "Build successful AI-powered products",
+    "Establish scalable SaaS businesses",
+    "Develop a strong technology company under Rethertack",
+    "Build reliable digital infrastructure",
+    "Develop products for international markets",
+    "Establish professional global networks",
+    "Build sustainable and diversified revenue",
+    "Become proficient in engineering and architecture",
+    "Transform ambitious ideas into operating businesses"
+  ],
+  "values": [
+    "Integrity",
+    "Discipline",
+    "Innovation",
+    "Execution",
+    "Accountability",
+    "Learning",
+    "Security",
+    "Reliability",
+    "Scalability",
+    "Customer Value",
+    "Long-term Thinking"
+  ],
+  "brandStatement": "I don't want to build just another digital product. I want to build systems that work together, solve meaningful problems and create long-term value.",
   "socials": [
     { "name": "GitHub", "url": "https://github.com/mff55951-oss" }
-  ]
+  ],
+  "contact": {
+    "email": "",
+    "website": "https://retheridentity.is-a.dev"
+  }
 }
