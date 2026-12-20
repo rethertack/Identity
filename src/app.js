@@ -1,6 +1,22 @@
 document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  const offlineBanner = document.getElementById('offline-banner');
+  const updateConnectionStatus = () => {
+    if (offlineBanner) offlineBanner.hidden = navigator.onLine;
+  };
+  updateConnectionStatus();
+  window.addEventListener('online', updateConnectionStatus);
+  window.addEventListener('offline', updateConnectionStatus);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((error) => {
+        console.error('Unable to register offline service worker:', error);
+      });
+    });
+  }
+
   let profileData = null;
   try {
     const response = await fetch('./profile.json', { cache: 'no-cache' });
