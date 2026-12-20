@@ -1,0 +1,22 @@
+/* V4 motion layer — layered ice-blue / champagne visual system */
+:root{--motion-ease:cubic-bezier(.2,.75,.18,1)}
+html{scroll-behavior:smooth}
+.reveal:not(.is-visible){opacity:0;transform:translate3d(0,34px,0) scale(.985)}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .9s var(--motion-ease),transform 1s var(--motion-ease)}
+.reveal.motion-left:not(.is-visible){transform:translate3d(-42px,0,0)}
+.reveal.motion-right:not(.is-visible){transform:translate3d(42px,0,0)}
+.reveal.motion-scale:not(.is-visible){transform:translate3d(0,22px,0) scale(.92)}
+.hero-copy>*{animation:heroTextIn 1s var(--motion-ease) both}
+.hero-copy>*:nth-child(1){animation-delay:.12s}.hero-copy>*:nth-child(2){animation-delay:.22s}.hero-copy>*:nth-child(3){animation-delay:.32s}.hero-copy>*:nth-child(4){animation-delay:.44s}.hero-copy>*:nth-child(5){animation-delay:.56s}.hero-copy>*:nth-child(6){animation-delay:.68s}
+@keyframes heroTextIn{from{opacity:0;transform:translate3d(0,28px,0);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes maskReveal{from{clip-path:inset(18% 18% 18% 18% round 24px);transform:scale(1.08);filter:blur(8px)}to{clip-path:inset(0 round 18px);transform:scale(1);filter:blur(0)}}
+.portrait-image-wrap img{animation:maskReveal 1.5s .25s var(--motion-ease) both}
+.about-card,.focus-card,.project-card,.journey-card,.presence-card,.tech-panel,.principle-card{transform-style:preserve-3d;transition:transform .35s var(--motion-ease),box-shadow .35s var(--motion-ease),border-color .35s ease;will-change:transform}
+.about-card:hover,.focus-card:hover,.project-card:hover,.journey-card:hover,.presence-card:hover{box-shadow:0 28px 65px rgba(53,91,135,.18),0 5px 16px rgba(198,155,78,.09);border-color:rgba(198,155,78,.38)}
+.showcase-stage{isolation:isolate}
+.showcase-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 68%);transform:translateX(-120%);animation:stageSheen 7s ease-in-out infinite}
+@keyframes stageSheen{0%,55%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+.scroll-progress{transition:width .08s linear}
+.button:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid rgba(198,155,78,.65);outline-offset:3px}
+@media(max-width:700px){.reveal:not(.is-visible){transform:translate3d(0,22px,0) scale(.99)}.showcase-stage:after{animation-duration:10s}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal:not(.is-visible){opacity:1;transform:none}}
