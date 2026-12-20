@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf4fb">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="The official digital identity of MD Eyasin — Founder of Rethertack, AI systems builder and technology entrepreneur.">
+  <meta name="author" content="MD Eyasin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MD Eyasin — Digital Identity">
+  <meta property="og:description" content="AI systems, software architecture, SaaS experiments and technology ventures.">
+  <meta property="og:url" content="https://rethertack.github.io/Identity/">
+  <meta property="og:image" content="https://rethertack.github.io/Identity/media/images/1791479421551.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MD Eyasin — Digital Identity</title>
+  <link rel="canonical" href="https://rethertack.github.io/Identity/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="media/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/v4-motion.css">
+  <style>
+  /* V4 — Ice-blue / champagne interface layer. Existing app.js hooks are intentionally preserved. */
+  :root{--v4-bg:#edf4fb;--v4-bg2:#f8fbff;--v4-panel:rgba(255,255,255,.72);--v4-panel-solid:#fff;--v4-ink:#12243c;--v4-muted:#60738b;--v4-line:rgba(77,111,151,.17);--v4-blue:#79aee8;--v4-blue2:#dcecff;--v4-gold:#c69b4e;--v4-gold2:#f2dfb6;--v4-shadow:0 24px 70px rgba(49,83,124,.13);--v4-radius:26px;--v4-max:1220px;color-scheme:light}
+  html[data-theme="dark"]{--v4-bg:#101b2a;--v4-bg2:#15253a;--v4-panel:rgba(26,43,64,.78);--v4-panel-solid:#1b2d43;--v4-ink:#eff6ff;--v4-muted:#a8bad0;--v4-line:rgba(180,207,239,.16);--v4-blue:#8abcf0;--v4-blue2:#263e59;--v4-gold:#e0b96d;--v4-gold2:#604b2b;--v4-shadow:0 24px 70px rgba(0,0,0,.28);color-scheme:dark}
+  *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--v4-bg);color:var(--v4-ink);font-family:"DM Sans",sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+  body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,rgba(159,201,247,.34),transparent 34%),radial-gradient(ellipse at 90% 24%,rgba(243,222,183,.25),transparent 30%),linear-gradient(135deg,var(--v4-bg2),var(--v4-bg) 58%,#e6f0fb)}
+  html[data-theme="dark"] body:before{background:radial-gradient(ellipse at 12% 8%,rgba(80,133,192,.18),transparent 34%),radial-gradient(ellipse at 90% 24%,rgba(198,155,78,.12),transparent 30%),linear-gradient(135deg,#142237,#101b2a 58%,#182b42)}
+  a{color:inherit}button,input,textarea,select{font:inherit}.section-wrap{width:min(var(--v4-max),calc(100% - 56px));margin-inline:auto}.ambient{position:fixed;z-index:-1;width:440px;height:440px;border-radius:50%;filter:blur(85px);opacity:.27;pointer-events:none}.ambient-one{background:#9fc8f3;top:-170px;left:-180px}.ambient-two{background:#f0d7a4;right:-200px;top:36%}.noise-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+  #particle-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.48}
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,#83b7ed,var(--v4-gold),#fff0c9);box-shadow:0 0 14px rgba(198,155,78,.55)}
+  .skip-link{position:fixed;top:-60px;left:16px;z-index:1001;padding:12px 18px;background:var(--v4-ink);color:var(--v4-bg);border-radius:12px}.skip-link:focus{top:12px}
+  .site-header{position:sticky;top:12px;z-index:100;width:min(1320px,calc(100% - 40px));height:76px;margin:12px auto 0;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--v4-line);border-radius:22px;background:var(--v4-panel);backdrop-filter:blur(22px);box-shadow:0 12px 38px rgba(48,78,116,.09)}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#fff,var(--v4-blue2));border:1px solid var(--v4-line);color:var(--v4-gold);font-family:"Space Grotesk";font-weight:700;font-size:24px;box-shadow:inset 0 1px white,0 7px 16px rgba(60,100,145,.12)}.brand-symbol span{color:var(--v4-ink)}.brand-copy{display:grid;gap:2px}.brand-copy strong{font:700 12px "Space Grotesk";letter-spacing:.17em}.brand-copy small{font-size:8px;letter-spacing:.2em;color:var(--v4-muted)}
+  .main-nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}.main-nav a{text-decoration:none;font-size:12px;font-weight:700;color:var(--v4-muted);transition:color .25s}.main-nav a:hover{color:var(--v4-gold)}.header-tools{display:flex;align-items:center;gap:9px}.theme-toggle,.menu-toggle{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--v4-line);border-radius:14px;background:var(--v4-panel);color:var(--v4-ink);cursor:pointer}.theme-toggle{font-size:17px}.header-cta{padding:13px 18px;border-radius:14px;text-decoration:none;font-size:11px;font-weight:800;color:#38270c;background:linear-gradient(135deg,#f6e5bf,#c69b4e);box-shadow:0 8px 20px rgba(198,155,78,.2)}.menu-toggle{display:none}
+  .hero{position:relative;min-height:680px;padding-top:88px;padding-bottom:110px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:30px}.hero-copy{position:relative;z-index:2}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--v4-gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.live-dot,.meta-dot{width:7px;height:7px;border-radius:50%;background:#58b88c;box-shadow:0 0 0 5px rgba(88,184,140,.13)}.hero-kicker{margin:28px 0 12px;color:var(--v4-muted);font-size:11px;font-weight:800;letter-spacing:.22em}.hero h1{margin:0;font:600 clamp(58px,7.3vw,104px)/.98 "Space Grotesk";letter-spacing:-.075em}.gradient-text{background:linear-gradient(100deg,#315b86 0%,#78a9df 48%,#b68b42 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-subtitle{max-width:520px;margin:25px 0 10px;font:600 clamp(17px,2vw,23px)/1.45 "Manrope"}.hero-description{max-width:560px;color:var(--v4-muted);font-size:14px;line-height:1.9}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}.button{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border-radius:14px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.02em;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}.button:hover{transform:translateY(-3px)}.button-primary{border:1px solid #c69b4e;color:#34250f;background:linear-gradient(135deg,#f8e8c6,#d1a85d);box-shadow:0 12px 26px rgba(198,155,78,.22)}.button-outline,.button-quiet{border:1px solid var(--v4-line);color:var(--v4-ink);background:var(--v4-panel)}.button-quiet{background:transparent}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--v4-muted);font-size:11px}.hero-meta>span:first-child{display:flex;align-items:center;gap:10px}
+  .hero-portrait{position:relative;min-height:520px;display:grid;place-items:center;perspective:1200px}.portrait-orbit{position:absolute;width:min(92%,510px);aspect-ratio:1;border:1px solid rgba(116,164,216,.28);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 0 25px rgba(255,255,255,.16),0 0 0 55px rgba(255,255,255,.09);animation:orbitFloat 13s ease-in-out infinite}.orbit-b{width:78%;border-color:rgba(198,155,78,.4);transform:rotateX(68deg) rotateZ(35deg);animation-duration:18s;animation-direction:reverse}.portrait-card{position:relative;width:min(76%,365px);padding:14px;border:1px solid rgba(255,255,255,.85);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(223,237,252,.6));box-shadow:0 35px 85px rgba(47,84,127,.22),inset 0 1px white;transform:rotateY(-8deg) rotateX(3deg);animation:portraitHover 7s ease-in-out infinite;backdrop-filter:blur(20px)}.portrait-topline,.portrait-caption{display:flex;align-items:center;justify-content:space-between;padding:8px 7px;color:#657b95;font-size:9px;font-weight:800;letter-spacing:.14em}.portrait-image-wrap{height:350px;overflow:hidden;border-radius:20px;background:linear-gradient(150deg,#d9eafa,#fff)}.portrait-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 24%;animation:maskIn 1.8s cubic-bezier(.2,.7,.1,1) both}.portrait-caption{padding:14px 7px 5px;letter-spacing:0}.portrait-caption>div{display:grid;gap:4px}.portrait-caption strong{font:700 16px "Manrope";color:#152b44}.portrait-caption span{font-size:10px;color:#6c8097}.portrait-mark{font:700 25px "Space Grotesk"!important;color:#c69b4e!important}
+  .floating-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:13px 16px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);box-shadow:0 15px 35px rgba(52,88,129,.13);font-size:9px;letter-spacing:.1em;color:#536a83;animation:chipFloat 5s ease-in-out infinite}.floating-chip b{color:#18334f}.chip-top{top:14%;right:-1%}.chip-bottom{bottom:12%;left:-2%;animation-delay:-2.5s}.chip-icon{font-size:22px;color:#c69b4e}.chip-pulse{width:9px;height:9px;border-radius:50%;background:#52b78d;box-shadow:0 0 0 6px rgba(82,183,141,.13)}
+  .hero-scroll{position:absolute;bottom:35px;left:0;display:flex;align-items:center;gap:12px;color:var(--v4-muted);font-size:9px;font-weight:800;letter-spacing:.2em}.hero-scroll span{width:38px;height:1px;background:var(--v4-gold)}
+  .quick-stats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;margin-top:-24px;border-block:1px solid var(--v4-line)}.quick-stats div{display:flex;align-items:center;gap:14px;padding:8px 22px;border-right:1px solid var(--v4-line)}.quick-stats div:first-child{padding-left:0}.quick-stats div:last-child{border:0}.quick-stats strong{font:700 24px "Space Grotesk";color:var(--v4-gold)}.quick-stats span{font-size:11px;color:var(--v4-muted)}
+  .content-section{padding-top:110px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:42px}.section-heading h2,.goal-banner h2,.contact-inner h2{margin:13px 0 0;font:600 clamp(38px,5vw,62px)/1.08 "Space Grotesk";letter-spacing:-.06em}.muted-heading{color:var(--v4-muted)}.section-intro{max-width:400px;margin:0 0 4px;color:var(--v4-muted);font-size:13px;line-height:1.8}
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.about-card,.focus-card,.tech-panel,.principle-card,.project-card,.journey-card,.presence-group,.proposal-form,.proposal-result{border:1px solid var(--v4-line);border-radius:var(--v4-radius);background:var(--v4-panel);backdrop-filter:blur(18px);box-shadow:var(--v4-shadow)}.about-card{position:relative;min-height:225px;padding:28px;overflow:hidden}.about-card:after,.focus-card:after{content:"";position:absolute;width:160px;height:160px;right:-75px;bottom:-95px;border:1px solid rgba(198,155,78,.25);border-radius:50%;box-shadow:0 0 0 18px rgba(198,155,78,.04),0 0 0 36px rgba(198,155,78,.03)}.card-number,.focus-index,.panel-index{color:var(--v4-gold);font:700 11px "Space Grotesk";letter-spacing:.15em}.about-card h3,.focus-card h3,.journey-card h3{font:700 19px "Manrope";letter-spacing:-.03em}.about-card p,.focus-card p,.journey-card p{color:var(--v4-muted);font-size:12px;line-height:1.8}.quote-strip{display:flex;gap:22px;align-items:center;margin-top:22px;padding:24px 28px;border-radius:20px;background:linear-gradient(110deg,rgba(207,226,248,.65),rgba(255,255,255,.55));border:1px solid var(--v4-line)}.quote-strip>span{font:700 54px Georgia;color:var(--v4-gold)}.quote-strip p{font:600 17px "Manrope"}
+  .focus-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}.focus-card{position:relative;grid-column:span 2;min-height:245px;padding:25px;overflow:hidden;transition:transform .35s,box-shadow .35s}.focus-card:nth-child(4){grid-column:2/span 2}.focus-card:nth-child(5){grid-column:4/span 2}.focus-card:hover,.about-card:hover,.project-card:hover{box-shadow:0 28px 70px rgba(49,83,124,.2)}.focus-card h3{margin:28px 0 8px}.focus-detail{color:var(--v4-gold);font-size:10px;font-weight:800}.tech-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.tech-panel,.principle-card{padding:28px}.panel-heading{display:flex;gap:16px;align-items:center}.panel-heading h3,.form-intro h3,.result-heading h3{margin:0;font:700 18px "Manrope"}.panel-heading p,.form-intro p,.result-heading p{margin:5px 0 0;color:var(--v4-muted);font-size:11px}.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tag-cloud span,.dialog-meta span{padding:8px 11px;border:1px solid var(--v4-line);border-radius:999px;background:rgba(255,255,255,.34);color:var(--v4-muted);font-size:10px}
+  .projects-section{margin-top:95px;padding:100px 0 110px;background:linear-gradient(180deg,rgba(211,230,250,.32),rgba(255,255,255,.24));border-block:1px solid var(--v4-line)}.project-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.filter-list{display:flex;flex-wrap:wrap;gap:8px}.filter-button{padding:10px 15px;border:1px solid var(--v4-line);border-radius:999px;background:var(--v4-panel);color:var(--v4-muted);font-size:10px;font-weight:800;cursor:pointer}.filter-button.active{background:var(--v4-ink);color:var(--v4-bg);border-color:var(--v4-ink)}.project-count{font-size:10px;color:var(--v4-muted)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project-card{position:relative;display:flex;flex-direction:column;min-height:280px;padding:24px;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}.project-card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.project-category{font-size:9px;color:var(--v4-gold);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.status-pill{padding:6px 9px;border-radius:999px;background:rgba(106,174,137,.12);color:#39845f;font-size:8px;font-weight:800}.status-pill.concept{background:rgba(198,155,78,.14);color:#a4772e}.project-card h3{margin:28px 0 9px;font:700 21px "Manrope";letter-spacing:-.04em}.project-card>p{color:var(--v4-muted);font-size:12px;line-height:1.8}.project-card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}.project-role{font-size:9px;color:var(--v4-muted)}.details-button{border:0;background:transparent;color:var(--v4-gold);font-size:10px;font-weight:800;cursor:pointer}
+  .journey-line{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.journey-card{padding:24px;position:relative}.journey-card>span{font:700 30px "Space Grotesk";color:var(--v4-gold)}.journey-card h3{margin:18px 0 7px}.principles-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.principle-card ul{padding-left:18px;color:var(--v4-muted);font-size:12px;line-height:2.2}.growth-label{margin-top:28px}.subdued-tags span{opacity:.72}
+  .presence-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}.presence-group{padding:25px}.presence-group h3{font:700 16px "Manrope"}.presence-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.presence-card{display:grid;gap:7px;padding:14px;border:1px solid var(--v4-line);border-radius:15px;background:rgba(255,255,255,.34);text-decoration:none;transition:transform .25s,border-color .25s}.presence-card:hover{transform:translateY(-3px);border-color:var(--v4-gold)}.presence-card strong{font-size:11px}.presence-card small{font-size:9px;color:var(--v4-muted)}.presence-card .handle{color:var(--v4-gold)}
+  .goal-banner{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding:45px;border:1px solid var(--v4-line);border-radius:30px;background:linear-gradient(125deg,rgba(213,232,252,.78),rgba(255,255,255,.62));box-shadow:var(--v4-shadow)}.goal-content p{color:var(--v4-muted);font-size:13px;line-height:1.9}.goal-content ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-left:17px;color:var(--v4-ink);font-size:11px;line-height:1.7}
+  .contact-section{margin-top:110px;padding:95px 0;background:linear-gradient(120deg,#dcecff,#f7faff 55%,#f4e7cd);border-block:1px solid var(--v4-line)}.contact-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.contact-inner>div:first-child>p:last-child{max-width:480px;color:#5f7188;font-size:13px;line-height:1.8}.contact-actions{display:flex;flex-wrap:wrap;gap:10px}.contact-actions p{width:100%;font-size:11px;color:#61748b}
+  .proposal-section{padding-bottom:110px}.proposal-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.proposal-form,.proposal-result{padding:28px}.form-intro,.result-heading{display:flex;gap:14px;align-items:center;margin-bottom:24px}.form-step{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--v4-gold2);color:#72501b;font:700 12px "Space Grotesk"}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid label{display:grid;gap:7px;color:var(--v4-muted);font-size:10px;font-weight:800}.form-grid input,.form-grid select,.form-grid textarea{width:100%;padding:13px 14px;border:1px solid var(--v4-line);border-radius:12px;background:var(--v4-bg2);color:var(--v4-ink);outline:none;font-size:12px}.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--v4-blue);box-shadow:0 0 0 3px rgba(121,174,232,.15)}.field-full{grid-column:1/-1}.form-grid small{font-size:9px}.form-submit{margin-top:20px}.privacy-note{color:var(--v4-muted);font-size:10px;line-height:1.7}.proposal-preview{min-height:230px;max-height:460px;overflow:auto;padding:17px;border:1px solid var(--v4-line);border-radius:15px;background:var(--v4-bg2);font-size:10px;line-height:1.8}.preview-empty{display:grid;place-items:center;text-align:center;min-height:190px;color:var(--v4-muted)}.preview-empty>span{font-size:30px;color:var(--v4-gold)}.result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.result-actions .button{min-height:40px;padding-inline:13px;font-size:9px}.disabled{opacity:.4;pointer-events:none}.site-footer{padding:35px 0;border-top:1px solid var(--v4-line)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-inner>p,.footer-links{font-size:10px;color:var(--v4-muted)}.footer-links{display:flex;gap:20px}.footer-links a{text-decoration:none}.project-dialog{width:min(650px,calc(100% - 30px));padding:36px;border:1px solid var(--v4-line);border-radius:25px;background:var(--v4-panel-solid);color:var(--v4-ink);box-shadow:var(--v4-shadow)}.project-dialog::backdrop{background:rgba(18,36,60,.4);backdrop-filter:blur(8px)}.dialog-close{float:right;border:0;background:var(--v4-blue2);color:var(--v4-ink);border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}.dialog-kicker{color:var(--v4-gold);font-size:10px;font-weight:800}.project-dialog h2{font:700 32px "Space Grotesk"}.project-dialog p{color:var(--v4-muted);font-size:13px;line-height:1.9}.dialog-meta{display:flex;flex-wrap:wrap;gap:8px}.toast{position:fixed;bottom:24px;left:50%;z-index:1200;transform:translate(-50%,20px);opacity:0;padding:13px 18px;border-radius:13px;background:var(--v4-ink);color:var(--v4-bg);font-size:11px;pointer-events:none;transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+  .reveal{opacity:0;transform:translateY(32px) scale(.985);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}.reveal-delay{transition-delay:.16s}.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .65s linear;background:rgba(255,255,255,.42);pointer-events:none;z-index:-1}
+  @keyframes ripple{to{transform:scale(4);opacity:0}}@keyframes orbitFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}@keyframes portraitHover{0%,100%{transform:rotateY(-8deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(-3deg) rotateX(1deg) translateY(-12px)}}@keyframes chipFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}@keyframes maskIn{from{clip-path:inset(20% 0 20% 0 round 20px);opacity:.2;transform:scale(1.08)}to{clip-path:inset(0 0 0 0 round 20px);opacity:1;transform:scale(1)}}
+  /* 3D CSS showcase objects are interactive visual prototypes, not photogrammetric hardware models. */
+  .showcase-section{padding-top:100px}.showcase-shell{padding:30px;border:1px solid var(--v4-line);border-radius:30px;background:var(--v4-panel);box-shadow:var(--v4-shadow);overflow:hidden}.showcase-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.showcase-head h2{font:600 clamp(34px,4vw,52px)/1.08 "Space Grotesk";letter-spacing:-.06em;margin:10px 0}.showcase-head p{max-width:430px;color:var(--v4-muted);font-size:12px;line-height:1.8}.showcase-stage{position:relative;min-height:390px;display:grid;place-items:center;perspective:1200px;border-radius:22px;background:radial-gradient(ellipse at 50% 55%,rgba(130,179,231,.26),transparent 55%),linear-gradient(145deg,rgba(224,239,255,.6),rgba(255,255,255,.2));overflow:hidden;touch-action:pan-y}.stage-ring{position:absolute;width:330px;height:330px;border:1px solid rgba(198,155,78,.45);border-radius:50%;transform:rotateX(72deg);box-shadow:0 0 0 24px rgba(255,255,255,.18),0 0 0 50px rgba(128,175,226,.08);animation:orbitFloat 8s ease-in-out infinite}.showcase-object{position:relative;width:min(80%,470px);height:250px;transform-style:preserve-3d;cursor:grab;user-select:none;transition:transform .16s ease-out}.showcase-object:active{cursor:grabbing}.laptop{position:absolute;left:50%;top:43%;width:250px;height:155px;transform:translate(-50%,-50%) rotateX(-7deg) rotateY(-18deg);transform-style:preserve-3d}.laptop-screen{position:absolute;left:25px;top:0;width:200px;height:132px;border:7px solid #8fa6bd;border-bottom-width:11px;border-radius:12px;background:linear-gradient(145deg,#172d47,#3f78ad 55%,#d6e8fa);box-shadow:inset 0 0 0 1px #fff,0 15px 25px rgba(32,60,90,.25);transform:translateZ(13px)}.laptop-screen:after{content:"R";position:absolute;inset:0;display:grid;place-items:center;color:#f0d49b;font:700 54px "Space Grotesk";text-shadow:0 0 25px #e8c77e}.laptop-base{position:absolute;left:0;top:128px;width:250px;height:22px;border-radius:3px 3px 16px 16px;background:linear-gradient(180deg,#e7edf4,#91a6bc 55%,#f8fbff);transform:rotateX(66deg) translateZ(0);box-shadow:0 16px 22px rgba(45,70,99,.2)}.board{position:absolute;left:50%;top:52%;width:190px;height:112px;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-12deg);border:5px solid #233b37;border-radius:12px;background:linear-gradient(135deg,#174d42,#326b5c);box-shadow:0 24px 40px rgba(22,54,49,.28),inset 0 0 0 2px #9cb6a6}.board:before{content:"ESP32";position:absolute;inset:28px 45px;display:grid;place-items:center;border:5px solid #aeb8bd;border-radius:5px;background:linear-gradient(145deg,#303c48,#101b25);color:#e6edf4;font:700 14px "Space Grotesk";box-shadow:0 4px 12px #10251f}.board:after{content:"";position:absolute;inset:8px;border:1px dashed rgba(226,242,232,.6);border-radius:5px}.board-pins{position:absolute;inset:-10px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 9px,#d9b66d 9px 12px,transparent 12px 17px);opacity:.9}.object-label{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:9px 14px;border:1px solid var(--v4-line);border-radius:99px;background:var(--v4-panel);color:var(--v4-muted);font-size:9px;font-weight:800;white-space:nowrap}.showcase-controls{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.showcase-controls button{padding:10px 14px;border:1px solid var(--v4-line);border-radius:99px;background:var(--v4-panel);color:var(--v4-ink);font-size:10px;font-weight:800;cursor:pointer}.showcase-controls button.active{background:var(--v4-ink);color:var(--v4-bg)}.showcase-hint{text-align:center;color:var(--v4-muted);font-size:10px;margin:12px 0 0}.object-notice{margin-top:15px;padding:12px 14px;border-radius:13px;background:rgba(198,155,78,.1);color:var(--v4-muted);font-size:10px;line-height:1.7}
+  .drawer-scrim{display:none}
+  @media(max-width:900px){.section-wrap{width:calc(100% - 40px)}.hero{gap:10px}.hero-portrait{transform:scale(.94)}.project-grid{grid-template-columns:repeat(2,1fr)}.focus-card{grid-column:span 3}.focus-card:nth-child(4),.focus-card:nth-child(5){grid-column:span 3}.focus-card:nth-child(5){grid-column:2/span 4}.main-nav{gap:13px}.main-nav a{font-size:10px}.header-cta{display:none}}
+  @media(max-width:700px){html{scroll-padding-top:85px}.section-wrap{width:calc(100% - 34px)}.site-header{width:calc(100% - 24px);height:66px;padding:0 13px;top:8px;margin-top:8px}.menu-toggle{display:grid;gap:4px;z-index:1120}.menu-toggle span{width:18px;height:2px;background:var(--v4-ink);border-radius:2px}.header-tools{margin-left:auto;margin-right:8px}.main-nav{position:fixed;display:flex;flex-direction:column;align-items:stretch;gap:0;top:0;right:0;bottom:0;left:auto;width:min(84vw,360px);height:100dvh;padding:105px 24px 30px;border:0;border-left:1px solid var(--v4-line);border-radius:26px 0 0 26px;background:var(--v4-panel-solid);box-shadow:-25px 0 70px rgba(30,55,84,.2);z-index:1110;transform:translateX(110%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s;backdrop-filter:blur(24px)}.main-nav.open{transform:translateX(0);visibility:visible}.main-nav a{padding:17px 5px;border-bottom:1px solid var(--v4-line);font-size:14px}.drawer-scrim{display:block;position:fixed;inset:0;z-index:1090;background:rgba(18,36,60,.28);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s}.drawer-scrim.show{opacity:1;visibility:visible}.hero{grid-template-columns:1fr;padding-top:62px;padding-bottom:82px;gap:15px}.hero h1{font-size:clamp(54px,15vw,78px)}.hero-kicker{margin-top:22px}.hero-description{font-size:12px}.hero-actions .button{min-height:45px;padding-inline:14px;font-size:10px}.hero-portrait{min-height:430px;transform:none;margin-top:0}.portrait-card{width:min(76%,300px)}.portrait-image-wrap{height:285px}.chip-top{right:0;top:12%}.chip-bottom{left:0;bottom:10%}.hero-scroll{bottom:22px}.quick-stats{grid-template-columns:1fr 1fr;row-gap:10px;margin-top:-10px;padding:16px 0}.quick-stats div{padding:8px 9px;border:0}.quick-stats div:first-child,.quick-stats div:nth-child(3){padding-left:0}.quick-stats strong{font-size:20px}.quick-stats span{font-size:9px}.content-section{padding-top:78px}.section-heading{display:block;margin-bottom:26px}.section-heading h2,.goal-banner h2,.contact-inner h2{font-size:clamp(36px,10vw,48px)}.section-intro{margin-top:13px;font-size:12px}.about-grid,.tech-columns,.principles-grid,.presence-groups,.proposal-layout,.goal-banner,.contact-inner{grid-template-columns:1fr}.about-card{min-height:0;padding:23px}.focus-grid{grid-template-columns:1fr 1fr;gap:10px}.focus-card,.focus-card:nth-child(4),.focus-card:nth-child(5){grid-column:span 1;min-height:220px;padding:17px}.focus-card h3{font-size:15px;margin-top:20px}.focus-card p{font-size:10px}.tech-panel,.principle-card{padding:21px}.projects-section{margin-top:65px;padding:76px 0}.project-grid{grid-template-columns:1fr}.project-card{min-height:230px;padding:21px}.project-toolbar{align-items:flex-start;flex-direction:column;gap:12px}.filter-list{gap:6px}.filter-button{padding:9px 12px}.journey-line{grid-template-columns:1fr 1fr;gap:10px}.journey-card{padding:18px}.journey-card h3{font-size:15px}.journey-card p{font-size:10px}.presence-cards{grid-template-columns:1fr 1fr}.goal-banner{padding:26px;gap:15px}.goal-content ul{grid-template-columns:1fr}.contact-section{margin-top:75px;padding:70px 0}.contact-actions{margin-top:15px}.proposal-form,.proposal-result{padding:20px}.form-grid{grid-template-columns:1fr}.field-full{grid-column:auto}.footer-inner{flex-wrap:wrap}.footer-inner>p{order:3;width:100%;margin:0}.footer-links{width:100%;justify-content:space-between}.showcase-section{padding-top:75px}.showcase-shell{padding:17px}.showcase-head{display:block}.showcase-stage{min-height:310px}.showcase-object{transform:scale(.82)}.stage-ring{width:250px;height:250px}.laptop{transform:translate(-50%,-50%) scale(.82) rotateX(-7deg) rotateY(-18deg)}.board{transform:translate(-50%,-50%) scale(.86) rotateX(58deg) rotateZ(-12deg)}.object-label{bottom:8px}.project-dialog{padding:23px}}
+  @media(max-width:390px){.section-wrap{width:calc(100% - 28px)}.hero-actions .button{flex:1 1 100%}.focus-grid{grid-template-columns:1fr}.focus-card,.focus-card:nth-child(4),.focus-card:nth-child(5){grid-column:auto;min-height:185px}.presence-cards{grid-template-columns:1fr}.journey-line{grid-template-columns:1fr 1fr}.result-actions .button{flex:1 1 100%}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#particle-field{display:none}}
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="MD Eyasin home">
+      <span class="brand-symbol">R<span>.</span></span>
+      <span class="brand-copy"><strong>RETHERTACK / MD EYASIN</strong><small>DIGITAL IDENTITY · SYSTEMS BUILDER</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#showcase">3D Lab</a><a href="#presence">Presence</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
+      <a class="header-cta" href="#proposal">Work with me <span>↗</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="hero section-wrap">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="live-dot"></span><span id="status-text">BUILDING · LEARNING · EXPLORING</span></div>
+        <p class="hero-kicker">FOUNDER · AI SYSTEMS BUILDER · TECHNOLOGY ENTREPRENEUR</p>
+        <h1>Ideas become<br><span class="gradient-text">intelligent systems.</span></h1>
+        <p class="hero-subtitle" id="hero-tagline">Building useful technology. Connecting ideas into systems.</p>
+        <p class="hero-description" id="hero-bio">An independent technology builder exploring AI systems, software architecture, infrastructure and digital products.</p>
+        <div class="hero-actions">
+          <a class="button button-primary magnetic" href="#projects">Explore my work <span>↘</span></a>
+          <a class="button button-quiet" href="#contact">Start a conversation <span>↗</span></a>
+          <button class="button button-outline" id="vcard-button" type="button">Save contact <span>↓</span></button>
+        </div>
+        <div class="hero-meta">
+          <span><i class="meta-dot"></i><span id="hero-location">Gazipur, Bangladesh</span></span>
+          <span>Independent builder · Rethertack</span>
+        </div>
+      </div>
+      <div class="hero-portrait reveal reveal-delay" id="hero-parallax">
+        <div class="portrait-orbit orbit-a"></div><div class="portrait-orbit orbit-b"></div>
+        <div class="portrait-card">
+          <div class="portrait-topline"><span>IDENTITY / 001</span><span>BD · BUILDER</span></div>
+          <div class="portrait-image-wrap"><img id="hero-avatar" src="media/images/profile.svg" alt="Portrait of MD Eyasin"></div>
+          <div class="portrait-caption"><div><strong id="profile-name">MD Eyasin</strong><span>Founder &amp; Owner · Rethertack</span></div><span class="portrait-mark">R.</span></div>
+        </div>
+        <div class="floating-chip chip-top"><span class="chip-icon">✳</span><span>AI SYSTEMS<br><b>&amp; SOFTWARE</b></span></div>
+        <div class="floating-chip chip-bottom"><span class="chip-pulse"></span><span>OPEN TO<br><b>COLLABORATION</b></span></div>
+      </div>
+      <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="quick-stats section-wrap reveal" aria-label="Profile highlights">
+      <div><strong>01</strong><span>System-level thinking</span></div><div><strong>02</strong><span>Hands-on experimentation</span></div><div><strong>03</strong><span>Entrepreneurial direction</span></div><div><strong>BD</strong><span>Based in Bangladesh</span></div>
+    </section>
+
+    <section class="content-section section-wrap" id="about">
+      <div class="section-heading reveal"><div><p class="eyebrow">01 / THE PERSON</p><h2>More than a title.<br><span class="muted-heading">A way of thinking.</span></h2></div><p class="section-intro">I’m interested in the complete picture: how technology, people, products and business models connect.</p></div>
+      <div class="about-grid" id="about-grid"></div>
+      <div class="quote-strip reveal"><span>“</span><p id="brand-statement"></p></div>
+    </section>
+
+    <section class="content-section section-wrap" id="expertise">
+      <div class="section-heading reveal"><div><p class="eyebrow">02 / WHAT I EXPLORE</p><h2>Areas of <span class="gradient-text">focus.</span></h2></div><p class="section-intro">A practical snapshot of the domains I’m building, studying and experimenting with.</p></div>
+      <div class="focus-grid" id="focus-grid"></div>
+      <div class="tech-columns">
+        <article class="tech-panel reveal"><div class="panel-heading"><span class="panel-index">A</span><div><h3>Worked with</h3><p>Tools used in projects and real experiments.</p></div></div><div class="tag-cloud" id="tech-worked"></div></article>
+        <article class="tech-panel reveal reveal-delay"><div class="panel-heading"><span class="panel-index">B</span><div><h3>Learning &amp; exploring</h3><p>Current areas of active learning.</p></div></div><div class="tag-cloud" id="tech-learning"></div></article>
+      </div>
+    </section>
+
+    <section class="showcase-section section-wrap" id="showcase">
+      <div class="showcase-shell reveal">
+        <div class="showcase-head"><div><p class="eyebrow">INTERACTIVE OBJECT STUDY / 001</p><h2>Technology, in <span class="gradient-text">three dimensions.</span></h2></div><p>Explore lightweight 3D-style hardware studies. Drag to rotate, use the controls to switch objects, and scroll through the section for motion-linked depth.</p></div>
+        <div class="showcase-stage" id="showcase-stage" aria-label="Interactive 3D-style object viewer">
+          <div class="stage-ring"></div>
+          <div class="showcase-object" id="showcase-object" role="img" aria-label="Interactive laptop illustration">
+            <div class="laptop" id="laptop-object"><div class="laptop-screen"></div><div class="laptop-base"></div></div>
+            <div class="board" id="board-object" hidden><span class="board-pins"></span></div>
+          </div>
+          <div class="object-label" id="object-label">01 / LAPTOP · PRODUCT STUDY</div>
+        </div>
+        <div class="showcase-controls" aria-label="3D object controls">
+          <button type="button" class="active" data-object="laptop">Laptop</button>
+          <button type="button" data-object="board">ESP32 board</button>
+          <button type="button" id="rotation-toggle">Pause rotation</button>
+          <button type="button" id="reset-object">Reset view</button>
+        </div>
+        <p class="showcase-hint">Drag to rotate · Scroll to move through the experience · Touch gestures supported</p>
+        <p class="object-notice">Prototype note: these are CSS-based interactive 3D-style illustrations, not exact engineering models. Accurate, fully inspectable laptop and ESP32 meshes can be added in a later asset phase using optimized GLB/GLTF files.</p>
+      </div>
+    </section>
+
+    <section class="content-section projects-section" id="projects">
+      <div class="section-wrap">
+        <div class="section-heading reveal"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects &amp; <span class="gradient-text">ventures.</span></h2></div><p class="section-intro">A transparent view of active initiatives, experiments and concepts. Select any project to see its context.</p></div>
+        <div class="project-toolbar reveal"><div class="filter-list" id="project-filters"><button class="filter-button active" data-filter="all">All work</button><button class="filter-button" data-filter="active">Active</button><button class="filter-button" data-filter="building">In progress</button><button class="filter-button" data-filter="concept">Concepts</button></div><span id="project-count" class="project-count"></span></div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="journey">
+      <div class="section-heading reveal"><div><p class="eyebrow">04 / THE PROCESS</p><h2>How I move<br><span class="muted-heading">ideas forward.</span></h2></div><p class="section-intro">The goal is not to plan forever. It is to learn, build, test and improve with discipline.</p></div>
+      <div class="journey-line" id="journey-grid"></div>
+    </section>
+
+    <section class="content-section section-wrap" id="principles">
+      <div class="section-heading reveal"><div><p class="eyebrow">05 / PERSONAL OPERATING PRINCIPLES</p><h2>Build with <span class="gradient-text">intention.</span></h2></div><p class="section-intro">A work in progress: clear priorities, honest status and a bias toward useful execution.</p></div>
+      <div class="principles-grid">
+        <article class="principle-card reveal"><p class="eyebrow">GUIDING PRINCIPLES</p><ul id="principles-list"></ul></article>
+        <article class="principle-card reveal reveal-delay"><p class="eyebrow">STRENGTHS</p><div class="tag-cloud" id="strengths-list"></div><p class="eyebrow growth-label">AREAS I'M IMPROVING</p><div class="tag-cloud subdued-tags" id="growth-list"></div></article>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="presence">
+      <div class="section-heading reveal"><div><p class="eyebrow">06 / FIND ME ONLINE</p><h2>Digital <span class="gradient-text">presence.</span></h2></div><p class="section-intro">Developer profiles, personal channels, company accounts and community identities.</p></div>
+      <div class="presence-groups" id="presence-groups"></div>
+    </section>
+
+    <section class="content-section section-wrap" id="goals">
+      <div class="goal-banner reveal"><div><p class="eyebrow">THE LONG VIEW</p><h2>Build useful things.<br><span class="gradient-text">Make them matter.</span></h2></div><div class="goal-content"><p>My long-term direction is to become a disciplined technology entrepreneur, build reliable products and grow Rethertack through real value.</p><ul id="goals-list"></ul></div></div>
+    </section>
+
+    <section class="contact-section" id="contact"><div class="section-wrap contact-inner reveal"><div><p class="eyebrow">07 / START A CONVERSATION</p><h2>Have a good idea?<br><span class="gradient-text">Let’s talk.</span></h2><p>Open to thoughtful collaboration, software and AI projects, business partnerships and international opportunities.</p></div><div class="contact-actions"><a id="email-link" class="button button-primary" href="mailto:mdeyasin855927@gmail.com">Email me <span>↗</span></a><a id="whatsapp-link" class="button button-outline" href="https://wa.me/8801979767578" target="_blank" rel="noopener">WhatsApp <span>↗</span></a><p id="contact-details"></p></div></div></section>
+
+    <section class="content-section section-wrap proposal-section" id="proposal">
+      <div class="section-heading reveal"><div><p class="eyebrow">08 / COLLABORATION DESK</p><h2>Send a <span class="gradient-text">proposal.</span></h2></div><p class="section-intro">Share the essentials. Your proposal is formatted locally in your browser; nothing is uploaded automatically.</p></div>
+      <div class="proposal-layout">
+        <form id="proposal-form" class="proposal-form reveal">
+          <div class="form-intro"><span class="form-step">01</span><div><h3>Tell me about your idea</h3><p>Fields marked with * are required.</p></div></div>
+          <div class="form-grid">
+            <label>Full name *<input name="name" autocomplete="name" maxlength="100" required placeholder="Your full name"></label>
+            <label>Email address *<input name="email" type="email" autocomplete="email" maxlength="160" required placeholder="name@example.com"></label>
+            <label>Phone / WhatsApp *<input name="phone" type="tel" autocomplete="tel" maxlength="40" required placeholder="+880..."></label>
+            <label>Collaboration type *<select name="category" required><option value="">Select a category</option><option>General collaboration</option><option>Technology / Software</option><option>AI / SaaS project</option><option>Business partnership</option><option>Investment proposal</option><option>Open-source project</option><option>Research / Learning</option><option>Other</option></select></label>
+            <label>Position / designation<input name="position" maxlength="100" placeholder="Your role (optional)"></label>
+            <label>Company / organization<input name="company" maxlength="140" placeholder="Organization (optional)"></label>
+            <label class="field-full">Location<input name="location" autocomplete="address-level2" maxlength="160" placeholder="City, Country (optional)"></label>
+            <label class="field-full">About you and your proposal *<textarea name="details" required minlength="20" maxlength="5000" rows="6" placeholder="Explain the idea, goals, expected contribution, timeline or what you would like to discuss."></textarea><small>At least 20 characters.</small></label>
+          </div>
+          <button class="button button-primary form-submit" type="submit">Prepare my proposal <span>✦</span></button>
+          <p class="privacy-note"><span>◈</span> Privacy-first: this form does not upload or store your information. You choose whether to copy, email or send it.</p>
+        </form>
+        <aside class="proposal-result reveal reveal-delay" aria-live="polite">
+          <div class="result-heading"><span class="form-step">02</span><div><h3>Your message</h3><p>Preview before sending</p></div></div>
+          <div id="proposal-preview" class="proposal-preview"><div class="preview-empty"><span>✧</span><strong>Your proposal will appear here.</strong><p>Complete the form and select “Prepare my proposal”.</p></div></div>
+          <div class="result-actions"><button id="copy-proposal" class="button button-outline" type="button" disabled>Copy text</button><a id="gmail-proposal" class="button button-primary disabled" aria-disabled="true">Open Gmail <span>↗</span></a><a id="whatsapp-proposal" class="button button-outline disabled" aria-disabled="true">WhatsApp <span>↗</span></a></div>
+          <p class="privacy-note">Your email or WhatsApp app opens with a prepared draft. Review it and press Send yourself.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-symbol">R<span>.</span></span><span class="brand-copy"><strong>RETHERTACK / MD EYASIN</strong><small>DIGITAL IDENTITY</small></span></a><p>Independent technology builder · Gazipur, Bangladesh</p><div class="footer-links"><a href="#top">Back to top ↑</a><span>© <span id="year"></span> MD Eyasin</span></div></div></footer>
+
+  <dialog class="project-dialog" id="project-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close details">×</button><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="src/animations.js"></script>
+  <script src="src/v4-motion.js"></script>
+  <script src="src/app.js"></script>
+  <script>
+  (() => {
+    const root=document.documentElement,themeButton=document.getElementById("theme-toggle");
+    const prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let theme="light";
+    try{theme=localStorage.getItem("eyasin-theme")||"light"}catch(e){}
+    root.dataset.theme=theme;
+    const syncTheme=()=>{themeButton.textContent=root.dataset.theme==="dark"?"☀":"☾";themeButton.setAttribute("aria-label",root.dataset.theme==="dark"?"Switch to light theme":"Switch to dark theme")};
+    syncTheme();
+    themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("eyasin-theme",root.dataset.theme)}catch(e){}syncTheme()});
+
+    const menu=document.getElementById("menu-toggle"),nav=document.getElementById("main-nav"),scrim=document.getElementById("drawer-scrim");
+    const closeDrawer=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Open navigation");scrim.classList.remove("show");document.body.style.overflow=""};
+    const openDrawer=()=>{nav.classList.add("open");menu.setAttribute("aria-expanded","true");menu.setAttribute("aria-label","Close navigation");scrim.classList.add("show");document.body.style.overflow="hidden"};
+    /* app.js owns the menu-toggle click handler; observe its class changes to avoid double-toggling. */
+    const drawerObserver=new MutationObserver(()=>{const opened=nav.classList.contains("open");scrim.classList.toggle("show",opened);menu.setAttribute("aria-expanded",String(opened));menu.setAttribute("aria-label",opened?"Close navigation":"Open navigation");document.body.style.overflow=opened&&innerWidth<=700?"hidden":"";});
+    drawerObserver.observe(nav,{attributes:true,attributeFilter:["class"]});
+    scrim.addEventListener("click",()=>{nav.classList.remove("open");});
+    nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")nav.classList.remove("open")});
+
+    const progress=document.getElementById("scroll-progress");
+    let ticking=false;
+    const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";ticking=false};
+    addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});updateProgress();
+
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canvas=document.getElementById("particle-field"),ctx=canvas.getContext("2d");
+    let particles=[],w=0,h=0,dpr=Math.min(devicePixelRatio||1,1.5),raf=0;
+    function resize(){w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(58,Math.max(22,Math.floor(w/22)))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.7+.5}))}
+    function draw(){ctx.clearRect(0,0,w,h);const dark=root.dataset.theme==="dark";for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=dark?"rgba(214,187,131,.48)":"rgba(91,139,190,.42)";ctx.fill();for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<105){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=dark?`rgba(214,187,131,${.11*(1-d/105)})`:`rgba(104,151,202,${.12*(1-d/105)})`;ctx.lineWidth=.6;ctx.stroke()}}}raf=requestAnimationFrame(draw)}
+    if(!reduced&&ctx){resize();draw();addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduced)draw()})}
+
+    const stage=document.getElementById("showcase-stage"),object=document.getElementById("showcase-object"),laptop=document.getElementById("laptop-object"),board=document.getElementById("board-object"),label=document.getElementById("object-label"),rotationButton=document.getElementById("rotation-toggle");
+    let rx=-8,ry=-18,auto=true,dragging=false,lastX=0,lastY=0,scrollTurn=0,activeObject="laptop";
+    const renderObject=()=>{object.style.transform=`rotateX(${rx+scrollTurn}deg) rotateY(${ry}deg)`};
+    function selectObject(which){activeObject=which;laptop.hidden=which!=="laptop";board.hidden=which!=="board";label.textContent=which==="laptop"?"01 / LAPTOP · PRODUCT STUDY":"02 / ESP32 · BOARD STUDY";document.querySelectorAll("[data-object]").forEach(b=>b.classList.toggle("active",b.dataset.object===which));rx=which==="laptop"?-8:28;ry=which==="laptop"?-18:-18;renderObject()}
+    document.querySelectorAll("[data-object]").forEach(b=>b.addEventListener("click",()=>selectObject(b.dataset.object)));
+    rotationButton.addEventListener("click",()=>{auto=!auto;rotationButton.textContent=auto?"Pause rotation":"Resume rotation"});
+    document.getElementById("reset-object").addEventListener("click",()=>{rx=activeObject==="laptop"?-8:28;ry=-18;scrollTurn=0;renderObject()});
+    const pointDown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;object.setPointerCapture?.(e.pointerId)};
+    const pointMove=e=>{if(!dragging)return;ry+=(e.clientX-lastX)*.55;rx-=(e.clientY-lastY)*.45;lastX=e.clientX;lastY=e.clientY;renderObject()};
+    const pointUp=()=>{dragging=false};
+    stage.addEventListener("pointerdown",pointDown);stage.addEventListener("pointermove",pointMove);stage.addEventListener("pointerup",pointUp);stage.addEventListener("pointercancel",pointUp);
+    const scrollObject=()=>{const r=stage.getBoundingClientRect(),progress=(innerHeight-r.top)/(innerHeight+r.height);scrollTurn=Math.max(-10,Math.min(10,(progress-.5)*20));renderObject()};
+    addEventListener("scroll",scrollObject,{passive:true});
+    function animateObject(){if(auto&&!dragging){ry+=.16;renderObject()}requestAnimationFrame(animateObject)}
+    if(!reduced)animateObject();else{auto=false;rotationButton.textContent="Rotation reduced"}
+    if(matchMedia("(hover:hover) and (pointer:fine)").matches){const hero=document.getElementById("hero-parallax");hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*4}deg)`});hero.addEventListener("pointerleave",()=>hero.style.transform="")}
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+const CACHE_NAME="md-eyasin-identity-v4.1";
+const BASE=new URL("./",self.location);
+const CORE=["","index.html","profile.json","manifest.webmanifest","src/style.css","src/animations.js","src/v4-motion.css","src/v4-motion.js","src/app.js"];
+const localURL=path=>new URL(path,BASE).href;
+self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await Promise.all(CORE.map(async path=>{try{const r=await fetch(localURL(path),{cache:"reload"});if(r.ok)await cache.put(localURL(path),r)}catch(e){console.warn("Offline cache skipped:",path,e)}}));await self.skipWaiting()})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("md-eyasin-identity-")&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener("fetch",event=>{const req=event.request;if(req.method!=="GET")return;const url=new URL(req.url);if(url.origin!==self.location.origin||!url.pathname.startsWith(BASE.pathname))return;if(req.mode==="navigate"){event.respondWith(fetch(req).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE_NAME).then(c=>c.put(localURL(""),copy))}return r}).catch(()=>caches.match(localURL("")).then(c=>c||caches.match(localURL("index.html")))));return}event.respondWith(caches.match(req).then(c=>c||fetch(req).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy))}return r})))});
