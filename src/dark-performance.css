@@ -1,0 +1,133 @@
+/* MD Eyasin — dark-only, mobile-first performance layer.
+   Loaded after index.html's existing styles so the dark palette is authoritative. */
+:root {
+  color-scheme: dark;
+  --v4-bg: #090f1b !important;
+  --v4-bg2: #0d1726 !important;
+  --v4-panel: rgba(17, 29, 45, .96) !important;
+  --v4-panel-solid: #111d2d !important;
+  --v4-ink: #edf3fb !important;
+  --v4-muted: #9aabc0 !important;
+  --v4-line: rgba(174, 196, 222, .15) !important;
+  --v4-blue: #8bb9e8 !important;
+  --v4-blue2: #1b3048 !important;
+  --v4-gold: #dfbd7a !important;
+  --v4-gold2: #4a3b25 !important;
+  --v4-shadow: 0 18px 48px rgba(0, 0, 0, .28) !important;
+}
+html, body { background: #090f1b !important; color: #edf3fb !important; color-scheme: dark !important; }
+body { transition: none !important; }
+body::before {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(67, 111, 161, .15), transparent 34%),
+    radial-gradient(ellipse at 90% 24%, rgba(174, 132, 65, .09), transparent 30%),
+    linear-gradient(135deg, #101d30, #090f1b 62%, #111e30) !important;
+}
+.ambient, .noise-layer, #particle-field { display: none !important; }
+.theme-toggle { display: none !important; }
+.theme-lock {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 0 12px; border: 1px solid var(--v4-line);
+  border-radius: 12px; color: var(--v4-gold); background: #111d2d;
+  font: 700 9px "Space Grotesk", sans-serif; letter-spacing: .12em;
+}
+.site-header, .main-nav, .drawer-scrim {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.site-header { background: rgba(14, 24, 38, .98) !important; box-shadow: 0 8px 25px rgba(0,0,0,.22) !important; }
+.brand-symbol { background: linear-gradient(145deg,#1b3048,#101a29) !important; box-shadow: none !important; border-color: var(--v4-line) !important; }
+.brand-symbol span, .portrait-caption strong { color: var(--v4-ink) !important; }
+.gradient-text { background: linear-gradient(100deg,#a9c9ed 0%,#8bb9e8 48%,#dfbd7a 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+.portrait-card {
+  background: linear-gradient(145deg,#17263a,#101a29) !important;
+  border-color: rgba(192,210,232,.2) !important; box-shadow: 0 22px 55px rgba(0,0,0,.34) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.portrait-topline, .portrait-caption { color: #9aabc0 !important; }
+.portrait-image-wrap { background: #17263a !important; }
+.floating-chip {
+  background: #142237 !important; border-color: var(--v4-line) !important;
+  color: #aebed0 !important; box-shadow: 0 9px 24px rgba(0,0,0,.25) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.floating-chip b { color: #edf3fb !important; }
+.about-card, .focus-card, .tech-panel, .principle-card, .project-card,
+.journey-card, .presence-group, .proposal-form, .proposal-result {
+  background: linear-gradient(145deg,#142237,#101a29) !important;
+  border-color: var(--v4-line) !important; box-shadow: 0 14px 34px rgba(0,0,0,.18) !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.quote-strip, .goal-banner, .projects-section, .contact-section {
+  background: linear-gradient(135deg,#142237,#0d1726) !important;
+  border-color: var(--v4-line) !important;
+}
+.quote-strip p, .goal-content li, .goal-content ul { color: #d9e3ee !important; }
+.tag-cloud span, .dialog-meta span, .presence-card {
+  background: #101c2c !important; border-color: var(--v4-line) !important;
+}
+.filter-button, .showcase-controls button, .button-outline, .button-quiet {
+  background: #142237 !important; color: #e7eef7 !important; border-color: var(--v4-line) !important;
+}
+.filter-button.active { background: #dfbd7a !important; color: #18202a !important; border-color: #dfbd7a !important; }
+.button-primary, .header-cta {
+  color: #1c2026 !important; background: linear-gradient(135deg,#f0d9a9,#c39a55) !important;
+  border-color: #c39a55 !important; box-shadow: 0 8px 20px rgba(195,154,85,.12) !important;
+}
+.status-pill { background: rgba(83,164,119,.13) !important; color: #91d6ad !important; }
+.status-pill.concept { background: rgba(210,171,96,.12) !important; color: #dfbd7a !important; }
+.contact-inner > div:first-child > p:last-child, .contact-actions p { color: #9aabc0 !important; }
+.form-grid label { color: #c9d5e2 !important; }
+.form-grid input, .form-grid select, .form-grid textarea, .proposal-preview {
+  background: #0b1422 !important; color: #edf3fb !important; border-color: var(--v4-line) !important;
+}
+.form-grid input::placeholder, .form-grid textarea::placeholder { color: #71849b !important; }
+.form-step { background: #3b3020 !important; color: #f0d39b !important; }
+.project-dialog { background: #111d2d !important; color: #edf3fb !important; border-color: var(--v4-line) !important; }
+.project-dialog::backdrop { background: rgba(2,7,14,.78) !important; backdrop-filter: none !important; }
+.dialog-close { background: #1b3048 !important; color: #edf3fb !important; }
+.scroll-progress { background: linear-gradient(90deg,#8bb9e8,#dfbd7a) !important; box-shadow: none !important; }
+.reveal:not(.is-visible) { opacity: 1 !important; transform: none !important; }
+.reveal.is-visible { transition: opacity .35s ease, transform .35s ease !important; }
+.about-card, .focus-card, .project-card, .journey-card, .presence-card,
+.tech-panel, .principle-card { transform-style: flat !important; will-change: auto !important; }
+.showcase-stage:after { display: none !important; }
+.portrait-orbit, .orbit-b, .portrait-card, .floating-chip { animation: none !important; }
+.portrait-image-wrap img { animation: none !important; }
+.button:hover, .presence-card:hover, .project-card:hover { transform: none !important; }
+:focus-visible { outline: 2px solid #dfbd7a !important; outline-offset: 3px !important; }
+img { max-width: 100%; }
+@media (max-width: 700px) {
+  .site-header { background: #0e1826 !important; }
+  .main-nav { background: #101b2b !important; box-shadow: -12px 0 32px rgba(0,0,0,.36) !important; }
+  .drawer-scrim { background: rgba(1,5,12,.72) !important; backdrop-filter: none !important; }
+  .hero { min-height: 0 !important; padding-top: 48px !important; padding-bottom: 72px !important; }
+  .hero-portrait { min-height: 370px !important; perspective: none !important; }
+  .portrait-card { width: min(78%, 285px) !important; transform: none !important; padding: 10px !important; border-radius: 22px !important; }
+  .portrait-image-wrap { height: 285px !important; }
+  .portrait-orbit { width: 82% !important; box-shadow: none !important; }
+  .floating-chip { padding: 9px 11px !important; font-size: 8px !important; }
+  .about-card, .focus-card, .tech-panel, .principle-card, .project-card,
+  .journey-card, .presence-group, .proposal-form, .proposal-result {
+    box-shadow: 0 8px 22px rgba(0,0,0,.16) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  .showcase-shell { padding: 14px !important; }
+  .showcase-stage { min-height: 285px !important; perspective: 700px !important; }
+  .showcase-object { transform: scale(.78) !important; }
+  .stage-ring { width: 220px !important; height: 220px !important; animation: none !important; box-shadow: none !important; }
+  .showcase-stage:after { display: none !important; }
+  .button { transition: background-color .15s ease, border-color .15s ease !important; }
+  .project-card, .focus-card, .about-card { transform: none !important; }
+}
+@media (max-width: 390px) {
+  .section-wrap { width: calc(100% - 28px) !important; }
+  .brand-copy strong { font-size: 10px !important; letter-spacing: .1em !important; }
+  .hero h1 { font-size: clamp(48px, 14vw, 62px) !important; }
+  .hero-portrait { min-height: 335px !important; }
+  .portrait-image-wrap { height: 255px !important; }
+  .floating-chip { max-width: 145px !important; }
+  .showcase-object { transform: scale(.68) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
